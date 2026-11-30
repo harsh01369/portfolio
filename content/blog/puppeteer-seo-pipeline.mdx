@@ -6,6 +6,8 @@ readingTime: "6 min read"
 tags: ["SEO", "Puppeteer", "React", "Pre-rendering", "Performance"]
 ---
 
+> **Update, November 2026:** the site has since grown to more than 940 pages. About half are now long chapter pages written straight to static HTML, because rendering them all in a browser would not fit inside the build time limit. The numbers below describe the first version.
+
 Bhairav Aaradhyaa is a spiritual content platform built with React 19 as a single-page application. The site holds a serious amount of content: 65 Bhairava divine forms, 108+ stotras, 31 stories, pilgrimage guides, articles, and more. The frontend data files alone total over 1.7MB (forms.ts at 147KB, stotras.ts at 550KB, stories.ts at 358KB, plus several others). All of it rendered client-side.
 
 The problem was straightforward. Google saw an empty `<div id="root"></div>` and a JavaScript bundle. Zero pages indexed. None. A site with 192 distinct pages of spiritual content was invisible to search engines.

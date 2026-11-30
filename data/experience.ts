@@ -19,7 +19,7 @@ export const experiences: Experience[] = [
     description: [
       "Designed and shipped a full-stack spiritual tech platform with React 19, Express 5, PostgreSQL, Prisma, and Firebase Auth.",
       "Integrated dual payment processing: Stripe for international transactions and Instamojo for India-based users.",
-      "Automated SEO indexing with a Puppeteer pipeline that pre-renders 192 pages to static HTML without an SSR framework.",
+      "Automated SEO indexing with a Puppeteer build step that turns 940+ pages into static HTML without an SSR framework.",
       "Developed a content automation pipeline that produced 3,500+ social media assets across 4 platforms with Brevo handling email delivery.",
       "Organic reach hit 700K+ monthly through automated content scheduling and data-driven publishing.",
     ],
@@ -39,7 +39,7 @@ export const experiences: Experience[] = [
     title: "Web Developer",
     company: "UWEAR UK",
     location: "Manchester, UK",
-    period: "Sep 2024 - Present",
+    period: "Sep 2024 - Feb 2026",
     type: "work",
     description: [
       "Shipped a React 18 e-commerce storefront with product catalog, cart, checkout, and order management backed by MongoDB.",
@@ -57,7 +57,6 @@ export const experiences: Experience[] = [
       "Hostinger",
       "Render",
     ],
-    link: "https://uwearuk.com",
   },
   {
     title: "IT Work Placement",

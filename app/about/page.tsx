@@ -38,14 +38,14 @@ export default function AboutPage() {
             Bhairav Aaradhyaa
           </a>
           , a full-stack spiritual tech platform I built from scratch. It serves
-          users in India and internationally with 65 divine forms, 45 Sanskrit
-          stotras, a japa counter with streak gamification, and a life purpose
-          questionnaire algorithm. The platform processes live payments through
+          users in India and internationally with two content sections, a japa
+          counter with streak gamification, and a life purpose questionnaire
+          algorithm. The platform processes live payments through
           two gateways: Stripe for international users and Instamojo for Indian
           users, with MaxMind GeoIP routing users to the correct checkout
           automatically. I also built a Puppeteer-based pre-rendering pipeline
-          that converts 192 React routes into static HTML so Google can actually
-          index the content.
+          that turns 940+ pages into static HTML so Google can actually index
+          the content.
         </p>
         <p>
           Alongside the platform, I built{" "}
@@ -57,7 +57,7 @@ export default function AboutPage() {
           platform-specific images via Puppeteer for Instagram, Pinterest,
           Twitter/X, and Facebook. The system handles scheduling with rate
           limiting, cross-platform deduplication, and includes an AI-powered
-          Instagram DM engine using Groq. Organic reach across the brand hit
+          Instagram DM engine using Claude. Organic reach across the brand hit
           700K+ monthly.
         </p>
         <p>

@@ -406,7 +406,7 @@ The backend runs Express with MongoDB (Mongoose). Stripe handles payment process
 
 The admin dashboard is a separate React app with Bootstrap and Chart.js. It polls the backend every 5 seconds for new orders and plays an audio notification when one arrives. Store owners can view 30-day sales charts, track order statuses, print orders with formatted HTML tables, manage product listings with image uploads, and monitor low-stock alerts. The dashboard uses session-based authentication (separate from JWT) for admin access.
 
-The frontend is deployed on Hostinger, and the backend and admin dashboard run on Render.`,
+The frontend was deployed on Hostinger, with the backend and admin dashboard on Render.`,
     technologies: [
       "React 18",
       "Chakra UI",
@@ -436,7 +436,6 @@ The frontend is deployed on Hostinger, and the backend and admin dashboard run o
       { src: "/images/projects/uwear/hero.png", alt: "UWEAR UK, e-commerce ecosystem overview" },
       { src: "/images/projects/uwear/architecture.png", alt: "Architecture: storefront, backend API, and admin dashboard" },
     ],
-    live: "https://uwearuk.com",
     github: "https://github.com/harsh01369/uwear-platform-showcase",
     featured: false,
   },
