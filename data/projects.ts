@@ -307,7 +307,6 @@ It ships with 5 realistic scenarios covering the kind of decisions that actually
     images: [
       { src: "/images/projects/eloquent-operator-console/hero.png", alt: "AI Operator Console, overview and key metrics" },
     ],
-    github: "https://github.com/harsh01369/eloquent-operator-console",
     featured: false,
   },
   {
