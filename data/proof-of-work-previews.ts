@@ -3555,6 +3555,25 @@ export const proofOfWorkPreviews: Record<string, ProofOfWorkPreviewConfig> = {
     demoExplainer: "",
     sampleDataNote: "",
   },
+  "diamond-dental-care": {
+    slug: "diamond-dental-care",
+    videoUrl: "/videos/proof-of-work/diamond-dental-care.mp4",
+    videoOnly: true,
+    demoKind: "registry",
+    registryKey: "promptless-signal-gap",
+    companyName: "Diamond Dental Care",
+    roleTitle: "Freelance Web Designer & Developer",
+    jobPostingUrl: "",
+    companyUrl: "",
+    accentColor: "#0B7A8C",
+    accentDark: "#075766",
+    bgDark: "#0B0F0E",
+    city: "Kirkby-in-Ashfield, UK",
+    heroNote: "",
+    whatTheyAsked: "",
+    demoExplainer: "",
+    sampleDataNote: "",
+  },
 };
 
 export function getProofOfWorkPreview(slug: string): ProofOfWorkPreviewConfig | undefined {
