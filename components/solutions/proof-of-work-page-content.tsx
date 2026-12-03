@@ -7,6 +7,7 @@ import DiscoveryJourneyDemo from "./discovery-journey-demo";
 import CareerPathDemo from "./career-path-demo";
 import { demoRegistry } from "./demo-registry";
 import ProofOfWorkVideo from "./proof-of-work-video";
+import RedrockPage from "./redrock/redrock-page";
 
 interface Props {
   preview: ProofOfWorkPreviewConfig;
@@ -67,6 +68,9 @@ function DemoByKind({ preview }: { preview: ProofOfWorkPreviewConfig }) {
 }
 
 export default function ProofOfWorkPageContent({ preview }: Props) {
+  if (preview.customPage === "redrock") {
+    return <RedrockPage preview={preview} />;
+  }
   if (preview.videoOnly && preview.videoUrl) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#0b0f0e] px-4 py-10">

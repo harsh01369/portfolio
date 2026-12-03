@@ -81,6 +81,8 @@ interface BasePreview {
   videoOnly?: boolean;
   /** The film is 4:5 rather than 16:9. */
   videoPortrait?: boolean;
+  /** A page laid out by hand for one company (trailer, plan, working demo). */
+  customPage?: "redrock";
 }
 
 export interface DataVideoPreview extends BasePreview {
@@ -3549,6 +3551,25 @@ export const proofOfWorkPreviews: Record<string, ProofOfWorkPreviewConfig> = {
     accentColor: "#18FB6F",
     accentDark: "#0B8F3F",
     bgDark: "#0A0A0A",
+    city: "Remote",
+    heroNote: "",
+    whatTheyAsked: "",
+    demoExplainer: "",
+    sampleDataNote: "",
+  },
+  "redrock-impuls": {
+    slug: "redrock-impuls",
+    customPage: "redrock",
+    videoUrl: "/videos/proof-of-work/redrock-impuls.mp4",
+    demoKind: "registry",
+    registryKey: "promptless-signal-gap",
+    companyName: "Redrock Dynamics",
+    roleTitle: "AI Agent Developer & Operator",
+    jobPostingUrl: "https://to.indeed.com/aasbgjgw4kjy",
+    companyUrl: "https://getimpulse.co",
+    accentColor: "#E0502D",
+    accentDark: "#B83A1C",
+    bgDark: "#0C0A09",
     city: "Remote",
     heroNote: "",
     whatTheyAsked: "",
