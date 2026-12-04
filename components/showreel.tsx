@@ -36,13 +36,13 @@ export default function Showreel() {
           className="mb-8 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end"
         >
           <div>
-            <p className="text-sm font-medium text-accent">The Showreel</p>
+            <p className="text-sm font-medium text-accent">The film</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-              Watch it in motion.
+              Built, working, and measured.
             </h2>
           </div>
           <p className="text-sm text-text-muted">
-            Built frame by frame, same renderer behind every demo on this site.
+            Live captures and real numbers from my own products.
           </p>
         </motion.div>
 
@@ -56,8 +56,8 @@ export default function Showreel() {
           <video
             ref={videoRef}
             className="aspect-video w-full"
-            src="/videos/showreel.mp4"
-            poster="/videos/showreel-poster.jpg"
+            src="/videos/brand-film.mp4"
+            poster="/videos/brand-film-poster.jpg"
             controls={playing}
             playsInline
             preload="metadata"
@@ -70,7 +70,7 @@ export default function Showreel() {
             <button
               type="button"
               onClick={togglePlay}
-              aria-label="Play the showreel"
+              aria-label="Play the film"
               className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/20"
             >
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-lg transition-transform group-hover:scale-105 sm:h-20 sm:w-20">
