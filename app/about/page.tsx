@@ -8,7 +8,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   title: "About",
   description:
-    "Full Stack Developer and AI Engineer based in Manchester, UK. BSc (Hons) Computer Science from Lancaster University. 10+ projects shipped including dual-payment platforms, AI news pipelines, and content automation engines reaching 700K+ monthly reach.",
+    "Full Stack Developer and AI Engineer based in Manchester, UK. BSc (Hons) Computer Science from Lancaster University. 10+ projects shipped including dual-payment platforms, AI news pipelines, and content automation engines.",
   path: "/about",
 });
 
@@ -52,13 +52,12 @@ export default function AboutPage() {
           <a href="/projects/contentforge" className="text-accent hover:text-accent-hover transition-colors">
             ContentForge
           </a>
-          , a content automation engine that generates 3,500+ social media assets
+          , a content automation engine that generates social media assets
           from a single data source. It renders HTML templates into
           platform-specific images via Puppeteer for Instagram, Pinterest,
           Twitter/X, and Facebook. The system handles scheduling with rate
           limiting, cross-platform deduplication, and includes an AI-powered
-          Instagram DM engine using Claude. Organic reach across the brand hit
-          700K+ monthly.
+          Instagram DM engine using Claude.
         </p>
         <p>
           On the e-commerce side, I built{" "}
@@ -74,8 +73,7 @@ export default function AboutPage() {
             CyberShip
           </a>
           , a carrier-agnostic shipping rate library using the Adapter pattern
-          with UPS OAuth 2.0 integration, Zod validation, and 100% test
-          coverage.
+          with UPS OAuth 2.0 integration, Zod validation, and 34 tests (98% statement coverage).
         </p>
         <p>
           My AI work includes{" "}

@@ -3,9 +3,9 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { label: "Organic Growth (6mo)", value: "18x" },
-  { label: "AI Overview Citations", value: "13,147" },
-  { label: "New Users (5wks)", value: "500+" },
+  { label: "Search Clicks, May to Nov", value: "13x" },
+  { label: "AI Feature Impressions (Nov)", value: "20,282" },
+  { label: "New Users (4 weeks)", value: "580+" },
   { label: "Projects Shipped", value: "14+" },
 ];
 

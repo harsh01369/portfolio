@@ -20,8 +20,8 @@ export const experiences: Experience[] = [
       "Designed and shipped a full-stack spiritual tech platform with React 19, Express 5, PostgreSQL, Prisma, and Firebase Auth.",
       "Integrated dual payment processing: Stripe for international transactions and Instamojo for India-based users.",
       "Automated SEO indexing with a Puppeteer build step that turns 940+ pages into static HTML without an SSR framework.",
-      "Developed a content automation pipeline that produced 3,500+ social media assets across 4 platforms with Brevo handling email delivery.",
-      "Organic reach hit 700K+ monthly through automated content scheduling and data-driven publishing.",
+      "Developed a content automation pipeline that generated social media assets across 4 platforms with Brevo handling email delivery.",
+      "Organic search clicks grew from 178 in May to 2,394 in November 2026 (Search Console).",
     ],
     technologies: [
       "React 19",

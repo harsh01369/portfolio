@@ -274,9 +274,9 @@ The backend runs Express 5 with TypeScript strict mode, Prisma ORM on Neon.tech 
     github: "https://github.com/harsh01369/bhairav-aaradhya-showcase",
     featured: true,
     results: [
-      { label: "Organic Search Growth (6mo)", value: "18x" },
-      { label: "AI Overview Citations", value: "13,147" },
-      { label: "New Users (5wks)", value: "500+" },
+      { label: "Search Clicks, May to Nov", value: "13x" },
+      { label: "AI Feature Impressions (Nov)", value: "20,282" },
+      { label: "New Users (4 weeks)", value: "580+" },
     ],
   },
   {
@@ -341,9 +341,9 @@ The project is explicit that LLMs know a syllabus of Jyotiṣa, not a critical e
     slug: "contentforge",
     title: "ContentForge",
     tagline:
-      "Multi-platform social media content engine producing 3,500+ assets",
+      "Multi-platform social media content engine for four platforms",
     description:
-      "An automated content generation and publishing engine that produces 3,500+ social media assets from a single data source. Puppeteer renders HTML templates into optimised images for Instagram, Pinterest, Twitter/X, and Facebook. Includes a smart scheduler with queue management, platform-specific rate limiting, and AI-powered Instagram DM automation via Groq.",
+      "An automated content generation and publishing engine that produces social media assets from a single data source. Puppeteer renders HTML templates into optimised images for Instagram, Pinterest, Twitter/X, and Facebook. Includes a smart scheduler with queue management, platform-specific rate limiting, and AI-powered Instagram DM automation via Groq.",
     longDescription: `ContentForge is a standalone content automation engine I built to solve a real problem: manually creating social media posts for a spiritual brand across 4 platforms is not sustainable. The system reads spiritual content data (forms, stotras, stories, articles) from a TypeScript source, transforms it through platform-specific extractors, renders HTML templates into production-ready images via Puppeteer, and publishes on schedule.
 
 The engine generates 8 distinct Instagram card types across 4 visual themes (classic, cosmic, puja-scene, shakti). Namavali cards display 4 divine names per card from 4 different namavalis totalling 302 names. Sahasranama cards pull from a 1,000-name dataset. Story carousels produce 7-slide posts: cover, context, action, climax, morals, insights, and CTA. Stotra verse cards and mantra cards round out the Instagram content.
@@ -371,7 +371,7 @@ I also built an AI-powered DM engine for Instagram. When users message the brand
       "sharp",
     ],
     features: [
-      "3,500+ content pieces from a single data source",
+      "Content for four platforms from a single data source",
       "8 Instagram card types across 4 visual themes",
       "7-slide story carousel generation",
       "Platform-specific content extraction and formatting",
@@ -500,14 +500,14 @@ The SQLite database tracks all claims, processed content, and pipeline metrics. 
     tagline:
       "Real-time AI customer support chat powered by Groq LLM",
     description:
-      "A real-time customer support chat system built as a pnpm monorepo. SvelteKit 2 frontend with a floating chat widget, Fastify 5 backend with Socket.IO for live messaging, and Groq LLM (llama-3.3-70b) generating contextual responses with a 10-message conversation window stored in PostgreSQL via Prisma.",
+      "A real-time customer support chat system built as a pnpm monorepo. SvelteKit 2 frontend with a floating chat widget, Fastify 5 backend with Socket.IO for live messaging, and a Groq-hosted LLM generating contextual responses with a 10-message conversation window stored in PostgreSQL via Prisma.",
     longDescription: `HELEC (Helpful E-commerce Live Engine for Customers) is a real-time AI-powered customer support system I built as a pnpm monorepo with shared TypeScript types across frontend and backend. I chose SvelteKit over React for the frontend because Svelte's reactive declarations and built-in stores handle WebSocket state far more cleanly than React's useEffect-based approach.
 
 The frontend is a floating chat widget (SvelteKit 2 with Svelte 5, Tailwind CSS, DaisyUI) that sits in the bottom-right corner of any e-commerce store. Users click the bubble, type a question, and get AI-powered responses in real time. The widget handles session persistence through localStorage, shows typing indicators, auto-scrolls to the latest message, and supports conversation resets.
 
 The backend runs Fastify 5, which benchmarks at roughly 2x the throughput of Express. Socket.IO handles bidirectional real-time communication. When a user sends a message, the server creates the conversation (if new), loads the last 10 messages from PostgreSQL for context, sends the conversation history to Groq's API, and streams the AI response back through the WebSocket.
 
-I chose Groq (llama-3.3-70b-versatile) over OpenAI for inference speed. Groq runs on custom LPU hardware and returns responses roughly 10x faster than GPT-4. The system prompt is 300+ lines covering products, shipping policies, return procedures, payment options, and product recommendations specific to the e-commerce store.
+I chose Groq over OpenAI for inference speed (I started on llama-3.3-70b-versatile, which Groq has since retired). Groq runs on custom LPU hardware and returns responses roughly 10x faster than GPT-4. The system prompt is 300+ lines covering products, shipping policies, return procedures, payment options, and product recommendations specific to the e-commerce store.
 
 The database schema is minimal: Conversation and Message models in Prisma with cascade deletes. PostgreSQL 16 runs in Docker Compose for local development. Input validation uses Zod for every endpoint, and UUID validation catches malformed conversation IDs before they hit the database.
 
@@ -529,7 +529,7 @@ REST endpoints handle conversation retrieval and health checks, while Socket.IO 
     ],
     features: [
       "Floating chat widget with typing indicators and auto-scroll",
-      "Groq LLM (llama-3.3-70b) with 10-message context window",
+      "Groq-hosted LLM with 10-message context window",
       "Socket.IO real-time bidirectional messaging",
       "pnpm monorepo with shared TypeScript types",
       "Fastify 5 backend (2x Express throughput)",
@@ -551,7 +551,7 @@ REST endpoints handle conversation retrieval and health checks, while Socket.IO 
     title: "CyberShip Carrier Service",
     tagline: "Carrier-agnostic shipping rate aggregator with Adapter pattern",
     description:
-      "A TypeScript library that normalises shipping carrier APIs behind a single interface using the Adapter pattern. UPS OAuth 2.0 integration with token caching, Zod schema validation for type-safe requests, fault-tolerant parallel queries via Promise.allSettled, and 100% test coverage with Vitest and nock HTTP mocking.",
+      "A TypeScript library that normalises shipping carrier APIs behind a single interface using the Adapter pattern. UPS OAuth 2.0 integration with token caching, Zod schema validation for type-safe requests, fault-tolerant parallel queries via Promise.allSettled, and 34 Vitest tests with nock HTTP mocking (98.5% statement coverage).",
     longDescription: `CyberShip is a carrier-agnostic shipping rate aggregation library I built in TypeScript. The core idea is simple: every shipping carrier has a different API format, authentication method, and pricing model. CyberShip normalises all of them behind a single interface so consuming applications can query rates from any carrier with one function call.
 
 The architecture uses the Adapter pattern with a CarrierRegistry. Each carrier implements a Carrier interface with a getRates method that takes a standardised RateRequest and returns RateQuote objects. The registry stores carriers by code in a Map, and the ShippingService orchestrates queries.
@@ -581,7 +581,7 @@ Tests use Vitest with nock for HTTP mocking. Every carrier interaction, token re
       "Unit conversion between imperial and metric systems",
       "Custom HttpClient with timeout, error recovery, and form encoding",
       "Typed CarrierError with codes: AUTH_FAILED, RATE_LIMIT, TIMEOUT",
-      "100% test coverage with Vitest and nock HTTP mocking",
+      "34 tests with Vitest and nock HTTP mocking (98.5% statement coverage)",
     ],
     image: "/images/projects/cybership/thumbnail.png",
     images: [

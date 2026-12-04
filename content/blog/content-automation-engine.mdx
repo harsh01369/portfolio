@@ -1,12 +1,12 @@
 ---
-title: "Building a Content Automation Engine That Produces 3,500+ Social Media Assets"
+title: "Building a Content Automation Engine for Four Social Platforms"
 date: "2025-02-10"
 excerpt: "How I built a multi-platform content engine that generates Instagram cards, Pinterest pins, and Twitter threads from a single data source using Puppeteer and platform APIs."
 readingTime: "9 min read"
 tags: ["Automation", "Puppeteer", "Social Media", "Content", "APIs"]
 ---
 
-ContentForge is a Node.js automation engine that takes a single TypeScript data source of spiritual content (65 Bhairava forms, 108+ stotras, 31 stories, and a collection of articles) and produces over 3,500 ready-to-publish social media assets across Instagram, Pinterest, Twitter/X, and Facebook. It renders images with Puppeteer, writes platform-specific captions, schedules posts with rate limiting, and handles publishing through each platform's API.
+ContentForge is a Node.js automation engine that takes a single TypeScript data source of spiritual content (65 Bhairava forms, 108+ stotras, 31 stories, and a collection of articles) and produces ready-to-publish social media assets across Instagram, Pinterest, Twitter/X, and Facebook. It renders images with Puppeteer, writes platform-specific captions, schedules posts with rate limiting, and handles publishing through each platform's API.
 
 Here is how it all fits together.
 
@@ -16,7 +16,7 @@ The content lives in a TypeScript file inside a separate frontend repository. At
 
 From this single source, extractors pull content tailored for each platform. The core extractor handles shared logic: resolving names, descriptions, associations, and iconography. Platform-specific extractors then reshape that data to fit each platform's constraints. Pinterest needs different content angles than Twitter, and there is real overlap to manage. For example, Twitter's "Did You Know" series pulls from iconography and vahana data specifically because the "brief" field already feeds the "Form of Day" series. Without that deduplication, followers on Twitter would see the same content twice in different formats.
 
-## Rendering 3,500+ Images with Puppeteer
+## Rendering Images with Puppeteer
 
 The image generation pipeline produces 8 distinct Instagram card types across 4 visual themes (classic, cosmic, puja-scene, shakti), plus Pinterest pins at 1000x1500. The numbers add up fast: 302 Namavali cards, 2,000+ Sahasranama cards, story carousels at 7 slides each, stotra verse cards, and mantra cards.
 
@@ -79,6 +79,6 @@ The entire system runs as a single Node.js process. No message queues, no micros
 
 ## Results
 
-The engine currently manages a sustained publishing cadence across all four platforms with zero daily manual effort. The initial batch generation of 3,500+ assets took about 45 minutes on a single machine. After that, the scheduler distributes content over weeks, and regeneration only happens when new data is added to the source.
+The engine currently manages a sustained publishing cadence across all four platforms with zero daily manual effort. The initial batch generation took about 45 minutes on a single machine. After that, the scheduler distributes content over weeks, and regeneration only happens when new data is added to the source.
 
 Building ContentForge reinforced something I keep learning: the boring parts (data extraction, deduplication, rate limiting, retry logic) take more time than the flashy parts (AI integration, image rendering). Getting the plumbing right is what makes the difference between a demo and a system that runs reliably every day.

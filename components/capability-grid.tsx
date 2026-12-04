@@ -33,8 +33,8 @@ const CELLS = [
   },
   {
     title: "SEO & AEO",
-    sub: "Cited by the AI, not just ranked.",
-    stat: "13,147",
+    sub: "Shown in Google's AI features, not just ranked.",
+    stat: "20,282",
     icon: (
       <svg viewBox="0 0 20 20" className="h-6 w-6 stroke-accent" fill="none" strokeWidth={1.5}>
         <circle cx="10" cy="10" r="8" />

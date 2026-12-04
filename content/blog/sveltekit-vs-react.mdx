@@ -12,7 +12,7 @@ I went with SvelteKit instead. Six weeks later, the project is done, and I am ge
 
 ## What HELEC Actually Is
 
-HELEC is a real-time chat widget where customers ask questions about products, shipping, returns and payments. An LLM handles the responses using a 300+ line system prompt that covers the full product catalogue. The whole thing runs as a pnpm monorepo managed by Turbo 2.7.2: SvelteKit 2.0.0 on the frontend, Fastify 5.6.2 on the backend, PostgreSQL 16 in Docker, and Groq's llama-3.3-70b-versatile model for inference.
+HELEC is a real-time chat widget where customers ask questions about products, shipping, returns and payments. An LLM handles the responses using a 300+ line system prompt that covers the full product catalogue. The whole thing runs as a pnpm monorepo managed by Turbo 2.7.2: SvelteKit 2.0.0 on the frontend, Fastify 5.6.2 on the backend, PostgreSQL 16 in Docker, and a Groq-hosted LLM for inference (I started on llama-3.3-70b-versatile, which Groq has since retired).
 
 The frontend is a floating chat widget built with DaisyUI 4.12 components on top of Tailwind CSS 3.4. It supports session persistence via localStorage, typing indicators, auto-scroll to the latest message, and conversation reset. The backend exposes both Socket.IO events (join_conversation, send_message, typing) and REST endpoints (POST /api/chat/message, GET /api/chat/conversation/:id) with Zod validation on every single one.
 
@@ -51,7 +51,7 @@ SvelteKit was only one piece. Three other decisions shaped how the project turne
 
 **Fastify over Express.** Fastify 5.6.2 gives roughly 2x the throughput compared to Express. For a chat backend handling concurrent WebSocket connections alongside REST endpoints, that headroom matters. Fastify's schema-based validation also pairs well with Zod: every endpoint validates its input before anything touches the database.
 
-**Groq over OpenAI.** Groq's inference speed is about 10x faster than OpenAI for comparable models. I am using llama-3.3-70b-versatile at temperature 0.7 with a max token limit of 600. Responses come back fast enough that the typing indicator barely has time to show. For a chat interface where the user is staring at the screen waiting, that speed is the difference between feeling like a conversation and feeling like a loading spinner.
+**Groq over OpenAI.** Groq's inference speed is about 10x faster than OpenAI for comparable models. I started on llama-3.3-70b-versatile (Groq has since retired it) at temperature 0.7 with a max token limit of 600. Responses come back fast enough that the typing indicator barely has time to show. For a chat interface where the user is staring at the screen waiting, that speed is the difference between feeling like a conversation and feeling like a loading spinner.
 
 **Prisma with PostgreSQL.** The data model is simple: a Conversation (id, createdAt, updatedAt) and a Message (id, conversationId, content, senderType of "user" or "assistant", createdAt) with cascade deletes. Prisma 6.15 on TypeScript 5.9 made this painless. The backend loads the last 10 messages from the database to give the LLM conversation context, and UUID validation on conversation IDs keeps things tidy.
 
