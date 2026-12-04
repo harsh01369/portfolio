@@ -274,7 +274,7 @@ The backend runs Express 5 with TypeScript strict mode, Prisma ORM on Neon.tech 
     github: "https://github.com/harsh01369/bhairav-aaradhya-showcase",
     featured: true,
     results: [
-      { label: "Search Clicks, May to Nov", value: "13x" },
+      { label: "Search Growth Since Launch", value: "31x" },
       { label: "AI Feature Impressions (Nov)", value: "20,282" },
       { label: "New Users (4 weeks)", value: "580+" },
     ],

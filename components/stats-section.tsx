@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { label: "Search Clicks, May to Nov", value: "13x" },
+  { label: "Search Growth Since Launch", value: "31x" },
   { label: "AI Feature Impressions (Nov)", value: "20,282" },
   { label: "New Users (4 weeks)", value: "580+" },
   { label: "Projects Shipped", value: "14+" },
