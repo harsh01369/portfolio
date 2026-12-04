@@ -57,7 +57,7 @@ export default function AboutPage() {
           platform-specific images via Puppeteer for Instagram, Pinterest,
           Twitter/X, and Facebook. The system handles scheduling with rate
           limiting, cross-platform deduplication, and includes an AI-powered
-          Instagram DM engine using Claude.
+          Instagram DM engine using Claude. Social reach across the brand is 1M+.
         </p>
         <p>
           On the e-commerce side, I built{" "}

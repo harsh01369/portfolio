@@ -21,6 +21,7 @@ export const experiences: Experience[] = [
       "Integrated dual payment processing: Stripe for international transactions and Instamojo for India-based users.",
       "Automated SEO indexing with a Puppeteer build step that turns 940+ pages into static HTML without an SSR framework.",
       "Developed a content automation pipeline that generated social media assets across 4 platforms with Brevo handling email delivery.",
+      "Social reach across the brand is 1M+, driven by automated content scheduling and data-driven publishing.",
       "Organic search clicks grew from 76 in the first 30 days after launch to 2,394 in November 2026 (Search Console).",
     ],
     technologies: [
