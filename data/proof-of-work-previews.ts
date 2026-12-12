@@ -3614,6 +3614,25 @@ export const proofOfWorkPreviews: Record<string, ProofOfWorkPreviewConfig> = {
     demoExplainer: "",
     sampleDataNote: "",
   },
+  "mspilot": {
+    slug: "mspilot",
+    videoUrl: "/videos/proof-of-work/mspilot.mp4",
+    videoOnly: true,
+    demoKind: "registry",
+    registryKey: "promptless-signal-gap",
+    companyName: "MSPilot",
+    roleTitle: "Junior Software Engineer",
+    jobPostingUrl: "",
+    companyUrl: "",
+    accentColor: "#D4715E",
+    accentDark: "#B4563F",
+    bgDark: "#1C1C1C",
+    city: "Remote",
+    heroNote: "",
+    whatTheyAsked: "",
+    demoExplainer: "",
+    sampleDataNote: "",
+  },
 };
 
 export function getProofOfWorkPreview(slug: string): ProofOfWorkPreviewConfig | undefined {
