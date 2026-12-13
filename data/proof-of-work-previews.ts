@@ -3747,6 +3747,25 @@ export const proofOfWorkPreviews: Record<string, ProofOfWorkPreviewConfig> = {
     demoExplainer: "",
     sampleDataNote: "",
   },
+  "openbenchmarks": {
+    slug: "openbenchmarks",
+    videoUrl: "/videos/proof-of-work/openbenchmarks.mp4",
+    videoOnly: true,
+    demoKind: "registry",
+    registryKey: "promptless-signal-gap",
+    companyName: "Openbenchmarks",
+    roleTitle: "Founding Engineer",
+    jobPostingUrl: "",
+    companyUrl: "",
+    accentColor: "#1F7A4D",
+    accentDark: "#14523A",
+    bgDark: "#14130E",
+    city: "Remote",
+    heroNote: "",
+    whatTheyAsked: "",
+    demoExplainer: "",
+    sampleDataNote: "",
+  },
 };
 
 export function getProofOfWorkPreview(slug: string): ProofOfWorkPreviewConfig | undefined {
