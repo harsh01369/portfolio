@@ -3728,6 +3728,25 @@ export const proofOfWorkPreviews: Record<string, ProofOfWorkPreviewConfig> = {
     demoExplainer: "",
     sampleDataNote: "",
   },
+  "deepreel": {
+    slug: "deepreel",
+    videoUrl: "/videos/proof-of-work/deepreel.mp4",
+    videoOnly: true,
+    demoKind: "registry",
+    registryKey: "promptless-signal-gap",
+    companyName: "DeepReel",
+    roleTitle: "Software Engineer",
+    jobPostingUrl: "",
+    companyUrl: "",
+    accentColor: "#FF6A2F",
+    accentDark: "#C9481A",
+    bgDark: "#141414",
+    city: "Remote",
+    heroNote: "",
+    whatTheyAsked: "",
+    demoExplainer: "",
+    sampleDataNote: "",
+  },
 };
 
 export function getProofOfWorkPreview(slug: string): ProofOfWorkPreviewConfig | undefined {
