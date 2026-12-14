@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/mdx";
 import BlogCard from "@/components/blog-card";
 import AnimatedPageHeader from "@/components/animated-page-header";
 import { createMetadata } from "@/lib/metadata";
+import PageSchema from "@/components/page-schema";
 
 export const metadata: Metadata = createMetadata({
   title: "Blog",
@@ -16,6 +17,7 @@ export default function BlogPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+      <PageSchema type="CollectionPage" name="Blog" path="/blog" description="Posts on full stack development, AI pipelines, payment systems and software architecture." />
       <AnimatedPageHeader
         label="Writing"
         title="Blog"

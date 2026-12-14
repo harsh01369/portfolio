@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { type SolutionConfig, type IndustrySlug, industries } from "@/data/solutions-config";
 import { getContentFor, getIndustryBySlug, isValidIndustrySlug } from "@/lib/solutions";
@@ -21,23 +21,23 @@ import Icon from "./icon";
 interface Props { solution: SolutionConfig; initialIndustry: IndustrySlug | null; }
 
 export default function SolutionPageContent({ solution, initialIndustry }: Props) {
-  const searchParams = useSearchParams();
   const router = useRouter();
+  const [selectedIndustry, setSelectedIndustry] = useState<IndustrySlug | null>(initialIndustry);
   // Carried through from the outbound email link (see dental-cold-templates.ts
   // v3.3 / email-writer.ts) so a form submission can be traced back to which
   // lead and campaign it came from, instead of landing as an anonymous submit.
-  const leadId = searchParams.get("lead") || undefined;
-  const campaign = searchParams.get("campaign") || undefined;
+  const [{ leadId, campaign }, setTracking] = useState<{ leadId?: string; campaign?: string }>({});
 
-  const [selectedIndustry, setSelectedIndustry] = useState<IndustrySlug | null>(initialIndustry);
-
+  // The query string is read after mounting, not with useSearchParams(). That
+  // hook makes Next.js leave the whole page out of the prerendered HTML, so
+  // search engines and AI crawlers were receiving an empty page.
   useEffect(() => {
-    const industryParam = searchParams.get("industry");
-    if (industryParam && isValidIndustrySlug(industryParam) && industryParam !== selectedIndustry) {
-      setSelectedIndustry(industryParam);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+    const params = new URLSearchParams(window.location.search);
+    setTracking({ leadId: params.get("lead") || undefined, campaign: params.get("campaign") || undefined });
+    const industryParam = params.get("industry");
+    if (industryParam && isValidIndustrySlug(industryParam)) setSelectedIndustry(industryParam);
+    else if (initialIndustry) setSelectedIndustry(initialIndustry);
+  }, [initialIndustry]);
 
   function choose(slug: IndustrySlug) {
     setSelectedIndustry(slug);
@@ -86,7 +86,7 @@ export default function SolutionPageContent({ solution, initialIndustry }: Props
             <IndustryTabs selected={selectedIndustry} onSelect={choose} />
           </div>
         </div>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div key={selectedIndustry} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
             <SolutionHero content={content} industry={industry} solution={solution} />
             <MockupSection industry={industry} solution={solution} />

@@ -4,7 +4,7 @@ import { getAllPosts } from "@/lib/mdx";
 import { solutions } from "@/data/solutions-config";
 import { getIndustrySlugs } from "@/lib/solutions";
 
-const BASE_URL = "https://harshkhetia.dev";
+const BASE_URL = "https://www.harshkhetia.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://harshkhetia.dev/sitemap.xml",
+    sitemap: "https://www.harshkhetia.dev/sitemap.xml",
   };
 }

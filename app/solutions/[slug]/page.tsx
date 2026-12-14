@@ -5,6 +5,7 @@ import { solutions, industries, type IndustrySlug } from "@/data/solutions-confi
 import { getSolutionBySlug, getIndustryBySlug, getContentFor, isValidIndustrySlug } from "@/lib/solutions";
 import { createMetadata } from "@/lib/metadata";
 import SolutionPageContent from "@/components/solutions/solution-page-content";
+import PageSchema from "@/components/page-schema";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -56,8 +57,11 @@ export default async function SolutionPage({ params, searchParams }: Props) {
     industryParam && isValidIndustrySlug(industryParam) ? industryParam : null;
 
   return (
-    <Suspense fallback={null}>
-      <SolutionPageContent solution={solution} initialIndustry={initialIndustry} />
-    </Suspense>
+    <>
+      <PageSchema type="Service" name={solution.title} path={`/solutions/${slug}`} description={solution.description} />
+      <Suspense fallback={null}>
+        <SolutionPageContent solution={solution} initialIndustry={initialIndustry} />
+      </Suspense>
+    </>
   );
 }

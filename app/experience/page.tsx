@@ -3,6 +3,7 @@ import { experiences } from "@/data/experience";
 import AnimatedPageHeader from "@/components/animated-page-header";
 import TimelineItem from "@/components/timeline-item";
 import { createMetadata } from "@/lib/metadata";
+import PageSchema from "@/components/page-schema";
 
 export const metadata: Metadata = createMetadata({
   title: "Experience",
@@ -17,6 +18,7 @@ export default function ExperiencePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+      <PageSchema name="Experience" path="/experience" description="Work experience and education of Harsh Khetia." />
       <AnimatedPageHeader
         label="Career"
         title="Experience"

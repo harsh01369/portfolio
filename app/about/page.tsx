@@ -4,6 +4,7 @@ import { experiences } from "@/data/experience";
 import AnimatedPageHeader from "@/components/animated-page-header";
 import AnimatedSkillGrid from "@/components/animated-skill-grid";
 import { createMetadata } from "@/lib/metadata";
+import PageSchema from "@/components/page-schema";
 
 export const metadata: Metadata = createMetadata({
   title: "About",
@@ -17,6 +18,7 @@ export default function AboutPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+      <PageSchema type="AboutPage" name="About" path="/about" description="Harsh Khetia, full stack developer and AI engineer." />
       <AnimatedPageHeader
         label="About"
         title="About Me"

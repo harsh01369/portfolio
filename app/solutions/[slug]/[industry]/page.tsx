@@ -5,6 +5,7 @@ import { industries } from "@/data/solutions-config";
 import { getSolutionBySlug, getIndustryBySlug, getContentFor, isValidIndustrySlug } from "@/lib/solutions";
 import { createMetadata } from "@/lib/metadata";
 import SolutionPageContent from "@/components/solutions/solution-page-content";
+import PageSchema from "@/components/page-schema";
 
 interface Props {
   params: Promise<{ slug: string; industry: string }>;
@@ -35,8 +36,11 @@ export default async function SolutionIndustryPage({ params }: Props) {
   if (!solution || !isValidIndustrySlug(industry)) notFound();
 
   return (
-    <Suspense fallback={null}>
-      <SolutionPageContent solution={solution} initialIndustry={industry} />
-    </Suspense>
+    <>
+      <PageSchema type="Service" name={`${solution.title} for ${getIndustryBySlug(industry)!.label} Businesses`} path={`/solutions/${slug}/${industry}`} description={getContentFor(slug, industry).heroSubheadline} />
+      <Suspense fallback={null}>
+        <SolutionPageContent solution={solution} initialIndustry={industry} />
+      </Suspense>
+    </>
   );
 }

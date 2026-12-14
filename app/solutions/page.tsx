@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { solutions } from "@/data/solutions-config";
 import Icon from "@/components/solutions/icon";
+import PageSchema from "@/components/page-schema";
 
 export const metadata: Metadata = {
   title: "Solutions | AI-Powered Tools for Local Businesses",
   description: "Transform your local business with AI chatbots, booking systems, speed optimization, and modern website rebuilds.",
+  alternates: { canonical: "https://www.harshkhetia.dev/solutions" },
 };
 
 export default function SolutionsCatalog() {
   return (
     <div className="solutions-theme relative z-10">
+      <PageSchema type="CollectionPage" name="Solutions" path="/solutions" description="AI chatbots, booking systems, speed work and website rebuilds for local businesses." />
       <div className="bg-white">
         <div className="mx-auto max-w-5xl px-6 py-24">
           <div className="text-center mb-16">
