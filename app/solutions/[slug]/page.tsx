@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { solutions, industries, type IndustrySlug } from "@/data/solutions-config";
@@ -59,9 +58,7 @@ export default async function SolutionPage({ params, searchParams }: Props) {
   return (
     <>
       <PageSchema type="Service" name={solution.title} path={`/solutions/${slug}`} description={solution.description} />
-      <Suspense fallback={null}>
-        <SolutionPageContent solution={solution} initialIndustry={initialIndustry} />
-      </Suspense>
+      <SolutionPageContent solution={solution} initialIndustry={initialIndustry} />
     </>
   );
 }
