@@ -68,7 +68,7 @@ export default function WhatsAppSimulator({ industry, solutionSlug, overrideBusi
   const businessName = overrideBusinessName ?? DEMO_BUSINESS_NAMES[industry.slug] ?? `${industry.label} Business`;
 
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: `Hi! Thanks for messaging ${businessName} 👋 How can I help?`, time: nowStamp() },
+    { role: "assistant", content: `Hi! Thanks for messaging ${businessName} 👋 How can I help?`, time: "" },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
