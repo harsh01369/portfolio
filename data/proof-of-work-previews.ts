@@ -3766,6 +3766,25 @@ export const proofOfWorkPreviews: Record<string, ProofOfWorkPreviewConfig> = {
     demoExplainer: "",
     sampleDataNote: "",
   },
+  "snezzi": {
+    slug: "snezzi",
+    videoUrl: "/videos/proof-of-work/snezzi.mp4",
+    videoOnly: true,
+    demoKind: "registry",
+    registryKey: "promptless-signal-gap",
+    companyName: "Snezzi",
+    roleTitle: "Growth Engineer",
+    jobPostingUrl: "",
+    companyUrl: "",
+    accentColor: "#1F5C45",
+    accentDark: "#14412F",
+    bgDark: "#14170F",
+    city: "Remote",
+    heroNote: "",
+    whatTheyAsked: "",
+    demoExplainer: "",
+    sampleDataNote: "",
+  },
 };
 
 export function getProofOfWorkPreview(slug: string): ProofOfWorkPreviewConfig | undefined {
