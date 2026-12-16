@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import Analytics from "@/components/analytics";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import RoomBackground from "@/components/room-background";
 import ScrollToTop from "@/components/scroll-to-top";
+import { ChromeGate, MainFrame } from "@/components/chrome-gate";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,6 +19,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport = { themeColor: "#050606" };
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.harshkhetia.dev"),
   title: {
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Harsh Khetia",
   },
   description:
-    "Full Stack Developer and AI Engineer with experience building scalable web applications, payment systems, and AI pipelines. Based in India, working remotely.",
+    "Full Stack Developer and AI Engineer with experience building scalable web applications, payment systems, and AI pipelines. Working between Manchester, UK and India.",
   keywords: [
     "Harsh Khetia",
     "Full Stack Developer",
@@ -39,14 +41,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Harsh Khetia" }],
   creator: "Harsh Khetia",
-  icons: {
-    icon: [
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-  },
   openGraph: {
     type: "website",
     locale: "en_GB",
@@ -92,14 +86,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-bg text-text-primary font-sans antialiased" suppressHydrationWarning>
-        <div className="noise-overlay" />
-        <RoomBackground />
-        <ScrollToTop />
-        <Navbar />
-        <main className="pt-16">{children}</main>
-        <Footer />
+        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
+        <ChromeGate>
+          <ScrollToTop />
+          <Navbar />
+        </ChromeGate>
+        <MainFrame>{children}</MainFrame>
+        <ChromeGate>
+          <Footer />
+        </ChromeGate>
       </body>
-      <GoogleAnalytics gaId="G-Z8FD4KW1PQ" />
+      <Analytics />
     </html>
   );
 }

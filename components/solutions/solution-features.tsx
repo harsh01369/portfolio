@@ -1,32 +1,22 @@
-"use client";
-
-import { motion } from "framer-motion";
-import type { SolutionIndustryContent, IndustryConfig } from "@/data/solutions-config";
+import type { SolutionIndustryContent } from "@/data/solutions-config";
 import Icon from "./icon";
+import { tag, h2 } from "./ui";
 
-const container = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
-const card = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35 } } };
-
-export default function SolutionFeatures({ content, industry }: { content: SolutionIndustryContent; industry: IndustryConfig }) {
+export default function SolutionFeatures({ content }: { content: SolutionIndustryContent }) {
   return (
-    <section className="py-20 border-b border-[#e2e8f0]">
-      <div className="mx-auto max-w-5xl px-6">
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: industry.accentColor }}>What&apos;s Included</p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#0f172a] mb-4">Everything You Get</h2>
-          <p className="text-[#475569] mb-10 max-w-2xl">A complete package designed to grow your business, not just a website.</p>
-        </motion.div>
-        <motion.div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" variants={container} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-          {content.features.map((f, i) => (
-            <motion.div key={i} variants={card} className="p-6 rounded-lg border border-[#e2e8f0] hover:border-[#cbd5e1] transition-colors">
-              <div className="w-9 h-9 rounded-md flex items-center justify-center mb-4" style={{ backgroundColor: industry.accentLight, color: industry.accentColor }}>
-                <Icon name={f.icon} className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-semibold text-[#0f172a] mb-1">{f.title}</h3>
-              <p className="text-sm text-[#475569] leading-relaxed">{f.description}</p>
-            </motion.div>
+    <section className="border-b border-white/10 py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <p className={tag}>what is included</p>
+        <h2 className={h2}>What you get.</h2>
+        <ul className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {content.features.map((f) => (
+            <li key={f.title} className="bg-[#070909] p-6">
+              <Icon name={f.icon} className="h-5 w-5 text-[var(--ink)]" />
+              <h3 className="mt-4 text-lg font-medium text-white">{f.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/65">{f.description}</p>
+            </li>
           ))}
-        </motion.div>
+        </ul>
       </div>
     </section>
   );

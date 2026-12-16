@@ -12,13 +12,13 @@ export default function MockupFrame({ url, viewport, children }: { url: string; 
             <div className="w-3 h-3 rounded-full bg-[#22c55e]" />
           </div>
           <div className="flex-1 flex justify-center">
-            <div className="px-4 py-1 rounded-md bg-white border border-[#e2e8f0] text-xs text-[#94a3b8] max-w-xs truncate">{url}</div>
+            <div className="px-4 py-1 rounded-md bg-white border border-[#e2e8f0] text-xs text-[#64748b] max-w-xs truncate">{url}</div>
           </div>
           <div className="w-[54px]" />
         </div>
         <div className="overflow-y-auto max-h-[600px] relative">{children}</div>
         <div className="px-4 py-2 bg-[#f8fafc] border-t border-[#e2e8f0] text-center">
-          <span className="text-xs text-[#94a3b8]">Scroll to see the full page. The chat bubble in the corner is live, try it.</span>
+          <span className="text-xs text-[#64748b]">Scroll to see the full page. The chat with it is live, try it.</span>
         </div>
       </div>
     </div>

@@ -25,22 +25,23 @@ export default function ImageGallery({ images }: { images: GalleryImage[] }) {
     <div className="mb-12">
       {/* Image, clickable to open lightbox */}
       <div className="relative">
-        <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-accent/20 to-purple-500/20 blur-lg opacity-50" />
         <div
-          className="relative overflow-hidden rounded-xl border border-border bg-surface cursor-zoom-in"
+          className="relative overflow-x-auto border border-white/10 bg-[#070909] cursor-zoom-in"
           onClick={() => setLightbox(true)}
         >
           <Image
             src={images[active].src}
             alt={images[active].alt}
             width={1200}
-            height={images[active].alt.toLowerCase().includes("architecture") ? 800 : 630}
-            className="w-full h-auto"
+            height={675}
+            className={images[active].src.endsWith("hero.png") ? "w-full h-auto" : "w-full h-auto max-md:w-[640px] max-md:max-w-none"}
             sizes="(max-width: 1024px) 100vw, 896px"
             priority={active === 0}
           />
         </div>
       </div>
+
+      {!images[active].src.endsWith("hero.png") && <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-white/55 md:hidden">swipe the diagram →</p>}
 
       {/* Tabs */}
       {images.length > 1 && (
@@ -49,7 +50,7 @@ export default function ImageGallery({ images }: { images: GalleryImage[] }) {
             <button
               key={img.src}
               onClick={() => setActive(i)}
-              className={`px-4 py-2 text-xs font-medium rounded-lg border transition-all ${
+              className={`border px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition ${
                 active === i
                   ? "border-accent bg-accent/10 text-accent"
                   : "border-border text-text-muted hover:border-border-hover hover:text-text-secondary"
@@ -156,8 +157,8 @@ function Lightbox({
           src={images[active].src}
           alt={images[active].alt}
           width={1200}
-          height={images[active].alt.toLowerCase().includes("architecture") ? 800 : 630}
-          className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded-lg"
+          height={675}
+          className="max-w-full max-h-[90vh] w-auto h-auto object-contain"
           sizes="90vw"
           priority
         />

@@ -1,6 +1,6 @@
 # Harsh Khetia
 
-> Full stack developer and AI engineer based in India, working remotely. Builds products in Next.js, React, TypeScript, Node.js and Python, ships AI features, and makes sites findable in search and AI answers. Open to remote roles.
+> Full stack developer and AI engineer working between Manchester, UK and India. Builds products in Next.js, React, TypeScript, Node.js and Python, ships AI features, and makes sites findable in search and AI answers. Open to remote roles.
 
 Contact: hello@harshkhetia.dev
 GitHub: https://github.com/harsh01369
@@ -8,14 +8,26 @@ LinkedIn: https://www.linkedin.com/in/harsh-khetia111
 Education: BSc (Hons) Computer Science, University Academy 92 (Lancaster University), UK
 
 ## Projects
-- [Bhairav Aaradhyaa](https://www.harshkhetia.dev/projects/bhairav-aaradhyaa): a live React 19, TypeScript, Express and PostgreSQL platform with Stripe and Instamojo payments. Google search clicks grew from 76 in its first 30 days (from 15 Feb 2026) to 2,394 in November 2026.
+- [Bhairav Aaradhyaa](https://www.harshkhetia.dev/projects/bhairav-aaradhyaa): a live React 19, TypeScript, Express and PostgreSQL platform with Stripe and Instamojo payments. Google search clicks grew from 76 in its first 30 days (from 15 Feb 2026) to 2,394 in November 2026. In the six months to 14 December 2026: 7,783 Google Search clicks (1,460 of them through AI answers), 271,209 impressions, 107 countries.
 - [SilentGreen](https://www.harshkhetia.dev/projects/silentgreen): a verification tool that checks whether every number, date, email and quote in an AI answer appears in the source material. 288 tests.
 - [Opportunity Intelligence Engine](https://www.harshkhetia.dev/projects/opportunity-intelligence-engine): lead discovery and outreach engine with Playwright scanning, SMTP verification and a durable suppression list.
 - [GeoThreadBot](https://www.harshkhetia.dev/projects/geobot): a seven-stage Python news pipeline with transformer summaries, source verification and a human review queue.
 - [All projects](https://www.harshkhetia.dev/projects)
 
 ## Writing
-- [Blog](https://www.harshkhetia.dev/blog)
+- [How I work: show it early, take the hit, rebuild](https://www.harshkhetia.dev/blog/how-i-work-with-ai): how he directs an AI coding agent and iterates
+- [Getting a site found in search and in AI answers](https://www.harshkhetia.dev/blog/getting-found-in-search-and-ai-answers): six months of clicks, by month
+- [I asked 79 businesses about their problems. Silence.](https://www.harshkhetia.dev/blog/nobody-answers-a-question): what outreach taught him about customers
+- [Films made in code](https://www.harshkhetia.dev/blog/films-made-in-code): his video pipeline
+- [My site looked fine. 60 of its pages arrived blank.](https://www.harshkhetia.dev/blog/my-pages-were-blank): a Next.js prerendering bug and its fix
+- [The free website check I run for small businesses](https://www.harshkhetia.dev/blog/free-website-checks): what is checked and how
+- [All writing](https://www.harshkhetia.dev/blog)
+
+## Common questions
+- Start date: immediately, no notice period.
+- Location: between Manchester, UK and India, mostly India at present; works remotely.
+- Languages: English, Hindi, Gujarati.
+- Freelance work: yes, for the right project.
 
 ## Pages
 - [About](https://www.harshkhetia.dev/about)

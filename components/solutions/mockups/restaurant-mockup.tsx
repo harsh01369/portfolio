@@ -58,10 +58,10 @@ export default function RestaurantMockup() {
         <div className="absolute inset-0 bg-[#EA580C]/5" />
         <div className="relative px-5 py-10 text-center text-white">
           <p className="text-[9px] uppercase tracking-[0.4em] text-[#EA580C]">Authentic Mediterranean</p>
-          <h1 className="text-2xl font-bold mt-2" style={{ fontFamily: "Georgia, serif" }}>
+          <p className="text-2xl font-bold mt-2" style={{ fontFamily: "Georgia, serif" }}>
             Fresh Ingredients,<br />Family Recipes
-          </h1>
-          <p className="text-xs text-[#a8a29e] mt-3">Award-winning Mediterranean cuisine in the heart of Manchester</p>
+          </p>
+          <p className="text-xs text-[#a8a29e] mt-3">Award-winning Mediterranean cuisine in the heart of Austin</p>
           <div className="flex justify-center gap-5 mt-4 text-[10px] text-[#a8a29e]">
             <span>⭐ 4.7 on Google</span>
             <span>|</span>
@@ -127,7 +127,7 @@ export default function RestaurantMockup() {
             <button className="w-full py-3 bg-gradient-to-r from-[#EA580C] to-[#c2410c] text-white text-xs font-semibold rounded-xl shadow-lg shadow-[#EA580C]/25">
               Order for Pickup
             </button>
-            <p className="text-[8px] text-[#94a3b8] text-center mt-2">Ready in 20-30 minutes</p>
+            <p className="text-[8px] text-[#64748b] text-center mt-2">Ready in 20-30 minutes</p>
           </div>
         </>
       ) : (
@@ -163,7 +163,7 @@ export default function RestaurantMockup() {
           <button className="w-full py-3 bg-gradient-to-r from-[#EA580C] to-[#c2410c] text-white text-xs font-semibold rounded-xl shadow-lg shadow-[#EA580C]/25">
             Confirm Reservation
           </button>
-          <p className="text-[8px] text-[#94a3b8] text-center">Instant confirmation. Free cancellation up to 2 hours before.</p>
+          <p className="text-[8px] text-[#64748b] text-center">Instant confirmation. Free cancellation up to 2 hours before.</p>
         </div>
       )}
 
@@ -172,7 +172,7 @@ export default function RestaurantMockup() {
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#EA580C]/10 flex items-center justify-center text-lg">📍</div>
           <div>
-            <p className="text-xs font-semibold">78 Deansgate, Manchester M3 2FW</p>
+            <p className="text-xs font-semibold">78 Commerce St, Austin, TX 78701</p>
             <p className="text-[9px] text-[#78716c]">Tue-Sun 12pm-10pm | Closed Monday</p>
           </div>
         </div>

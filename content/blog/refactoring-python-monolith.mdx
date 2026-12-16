@@ -1,6 +1,7 @@
 ---
 title: "From 953 Lines to 25 Modules: Refactoring a Python Monolith"
-date: "2024-11-20"
+date: "2026-12-16"
+updatedOnly: true
 excerpt: "How I broke GeoThreadBot from a single tangled script into 8 packages with clear boundaries, typed data models, and 19 unit tests."
 readingTime: "6 min read"
 tags: ["Python", "Refactoring", "Testing", "Architecture", "Clean Code"]
@@ -81,4 +82,4 @@ The pattern is consistent: create a fixture that returns predictable data, injec
 
 The logic is the same. Same RSS sources, same summarisation, same posting flow. What changed is where code lives and how the pieces communicate. Instead of 953 lines where anything can call anything, there are 25 modules with explicit imports and typed interfaces. Adding YouTube fetching, which triggered this whole effort, took an afternoon once the structure was in place. In the monolith, it would have been a week of careful surgery.
 
-The lesson is not that monoliths are bad. The 953-line script worked for months. The lesson is that refactoring gets harder the longer you wait, and data models are the right place to start when you finally do it.
+The 953-line script worked for months. What I took from it is that refactoring gets harder the longer you wait, and data models are the right place to start when you finally do it.

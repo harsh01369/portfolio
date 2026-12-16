@@ -101,7 +101,7 @@ export default function BookingWidgetDemo({ industry }: { industry: IndustryConf
             {service}<br />
             {day.label} {day.sub} at {time}
           </p>
-          <p className="text-xs text-[#94a3b8] mt-4 pt-4 border-t border-[#e2e8f0]">A confirmation text just went to your phone, with a reminder before the appointment.</p>
+          <p className="text-xs text-[#64748b] mt-4 pt-4 border-t border-[#e2e8f0]">A confirmation text just went to your phone, with a reminder before the appointment.</p>
           <button onClick={reset} className="mt-5 text-xs font-semibold" style={{ color: industry.accentColor }}>
             Book another slot
           </button>
@@ -220,7 +220,7 @@ function BrowserChrome({ businessName }: { businessName: string }) {
         <div className="w-2.5 h-2.5 rounded-full bg-[#22c55e]" />
       </div>
       <div className="flex-1 flex justify-center">
-        <div className="px-3 py-1 rounded-md bg-white border border-[#e2e8f0] text-[11px] text-[#94a3b8] max-w-[220px] truncate">{url}</div>
+        <div className="px-3 py-1 rounded-md bg-white border border-[#e2e8f0] text-[11px] text-[#64748b] max-w-[220px] truncate">{url}</div>
       </div>
       <div className="w-[42px]" />
     </div>

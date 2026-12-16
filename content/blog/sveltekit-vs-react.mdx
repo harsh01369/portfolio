@@ -1,6 +1,7 @@
 ---
 title: "Why I Chose SvelteKit Over React for a Real-Time Chat App"
-date: "2024-12-05"
+date: "2026-12-16"
+updatedOnly: true
 excerpt: "SvelteKit's reactive stores, Fastify's throughput, and Groq's inference speed made HELEC's real-time AI chat significantly cleaner to build than a React equivalent."
 readingTime: "6 min read"
 tags: ["SvelteKit", "React", "WebSockets", "Real-time", "Architecture"]
@@ -43,7 +44,7 @@ socket.on('typing', () => {
 
 No stale closures. No dependency arrays. The store handles subscription setup and teardown when components mount and unmount. For real-time state that changes constantly, this is a meaningful improvement in clarity.
 
-Svelte 5's reactive declarations made the chat widget logic especially concise. The typing indicator, auto-scroll behaviour and session persistence all live in clean, readable blocks rather than tangled hook chains.
+Svelte 5's reactive declarations made the chat widget logic especially concise. The typing indicator, auto-scroll behaviour and session persistence all live in short, readable blocks.
 
 ## The Stack Choices That Mattered
 
@@ -51,13 +52,13 @@ SvelteKit was only one piece. Three other decisions shaped how the project turne
 
 **Fastify over Express.** Fastify 5.6.2 gives roughly 2x the throughput compared to Express. For a chat backend handling concurrent WebSocket connections alongside REST endpoints, that headroom matters. Fastify's schema-based validation also pairs well with Zod: every endpoint validates its input before anything touches the database.
 
-**Groq over OpenAI.** Groq's inference speed is about 10x faster than OpenAI for comparable models. I started on llama-3.3-70b-versatile (Groq has since retired it) at temperature 0.7 with a max token limit of 600. Responses come back fast enough that the typing indicator barely has time to show. For a chat interface where the user is staring at the screen waiting, that speed is the difference between feeling like a conversation and feeling like a loading spinner.
+**Groq over OpenAI.** Groq's inference is very fast. I started on llama-3.3-70b-versatile (Groq has since retired it) at temperature 0.7 with a max token limit of 600. Responses come back fast enough that the typing indicator barely has time to show. For a chat interface where the user is staring at the screen waiting, that speed is the difference between feeling like a conversation and feeling like a loading spinner.
 
 **Prisma with PostgreSQL.** The data model is simple: a Conversation (id, createdAt, updatedAt) and a Message (id, conversationId, content, senderType of "user" or "assistant", createdAt) with cascade deletes. Prisma 6.15 on TypeScript 5.9 made this painless. The backend loads the last 10 messages from the database to give the LLM conversation context, and UUID validation on conversation IDs keeps things tidy.
 
 ## The Bundle Size Difference
 
-SvelteKit with Vite 6 produced a bundle roughly 40% smaller than what I would have shipped with a comparable React setup. Svelte compiles components to vanilla JavaScript at build time rather than shipping a runtime. For a chat widget that gets embedded on other pages, keeping the footprint small was a real consideration, not just a benchmark to brag about.
+Svelte compiles components to plain JavaScript at build time, so only a small runtime is shipped. For a chat widget that gets embedded on other pages, keeping the footprint small was a real consideration, not just a benchmark to brag about.
 
 ## What I Would Do Differently
 

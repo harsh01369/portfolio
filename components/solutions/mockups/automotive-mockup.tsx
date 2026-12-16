@@ -34,19 +34,19 @@ export default function AutomotiveMockup() {
           </div>
           <div>
             <span className="font-bold text-sm">Apex Auto</span>
-            <span className="text-[9px] text-[#94a3b8] block leading-none">MOT & Service Centre</span>
+            <span className="text-[9px] text-[#64748b] block leading-none">MOT & Service Centre</span>
           </div>
         </div>
-        <span className="text-[10px] font-medium text-[#94a3b8]">0161 XXX XXXX</span>
+        <span className="text-[10px] font-medium text-[#64748b]">(303) 555-0198</span>
       </div>
 
       {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-br from-[#334155] to-[#475569] text-white px-5 py-8">
         <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-3xl" />
-        <h1 className="text-xl font-bold leading-tight relative">
-          Your Car, Our<br /><span className="text-[#94a3b8]">Expertise.</span>
-        </h1>
-        <p className="text-xs text-[#94a3b8] mt-2">Honest pricing. No surprises. Guaranteed work.</p>
+        <p className="text-xl font-bold leading-tight relative">
+          Your Car, Our<br /><span className="text-[#64748b]">Expertise.</span>
+        </p>
+        <p className="text-xs text-[#64748b] mt-2">Honest pricing. No surprises. Guaranteed work.</p>
         <div className="flex gap-2 mt-5">
           <button className="px-5 py-2.5 bg-white text-[#334155] text-xs font-bold rounded-xl">
             Book MOT $39.99
@@ -55,7 +55,7 @@ export default function AutomotiveMockup() {
             All Services
           </button>
         </div>
-        <div className="flex gap-5 mt-5 text-[10px] text-[#94a3b8]">
+        <div className="flex gap-5 mt-5 text-[10px] text-[#64748b]">
           <span>⭐ 4.8 rated</span><span>|</span><span>2,000+ vehicles serviced</span>
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function AutomotiveMockup() {
                         }`}>{s.tag}</span>
                       )}
                     </div>
-                    <p className="text-[9px] text-[#94a3b8]">{s.time}</p>
+                    <p className="text-[9px] text-[#64748b]">{s.time}</p>
                   </div>
                 </div>
                 <p className="text-xs font-bold text-[#475569]">{s.price}</p>
@@ -130,7 +130,7 @@ export default function AutomotiveMockup() {
               ))}
             </div>
           </div>
-          <p className="text-[8px] text-[#94a3b8] text-center">We&apos;ll never spam you. Reminder emails only.</p>
+          <p className="text-[8px] text-[#64748b] text-center">We&apos;ll never spam you. Reminder emails only.</p>
         </div>
       )}
 
@@ -151,7 +151,7 @@ export default function AutomotiveMockup() {
             <div key={i} className="p-3 rounded-xl bg-[#fafbfc] border border-[#f1f5f9]">
               <div className="flex items-center justify-between mb-1">
                 <p className="text-xs font-semibold">{r.name}</p>
-                <p className="text-[8px] text-[#94a3b8]">{r.date}</p>
+                <p className="text-[8px] text-[#64748b]">{r.date}</p>
               </div>
               <div className="flex gap-0.5 mb-1">{[1,2,3,4,5].map(j => <span key={j} className="text-yellow-500 text-[9px]">★</span>)}</div>
               <p className="text-[10px] text-[#475569] italic">&ldquo;{r.text}&rdquo;</p>
@@ -165,11 +165,11 @@ export default function AutomotiveMockup() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-bold">Apex Auto</p>
-            <p className="text-[8px] text-[#94a3b8]">Unit 5, Industrial Estate, M12 4AA</p>
+            <p className="text-[8px] text-[#64748b]">425 Industrial Pkwy, Denver, CO 80216</p>
           </div>
           <div className="flex gap-1.5">
             {["MOT", "RAC"].map((b) => (
-              <span key={b} className="text-[7px] px-1.5 py-0.5 rounded border border-[#334155] text-[#94a3b8]">{b}</span>
+              <span key={b} className="text-[7px] px-1.5 py-0.5 rounded border border-[#334155] text-[#64748b]">{b}</span>
             ))}
           </div>
         </div>

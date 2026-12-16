@@ -87,7 +87,7 @@ export default function LiveChatPanel({ industry, solutionSlug }: Props) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="absolute bottom-4 right-4 w-72 sm:w-80 bg-white rounded-xl shadow-2xl border border-[#e2e8f0] overflow-hidden flex flex-col"
+      className="absolute bottom-4 right-4 w-72 max-md:static max-md:mt-3 max-md:w-full sm:w-80 bg-white rounded-xl shadow-2xl border border-[#e2e8f0] overflow-hidden flex flex-col"
       style={{ zIndex: 20, maxHeight: minimized ? "auto" : 380 }}
     >
       <button
@@ -100,7 +100,7 @@ export default function LiveChatPanel({ industry, solutionSlug }: Props) {
           <p className="text-xs font-semibold">Live AI Chat</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-white/20">
+          <span className="flex items-center gap-1 text-[9px] px-2 py-0.5 rounded-full bg-black/30">
             <span className="w-1.5 h-1.5 rounded-full bg-green-300 animate-pulse" /> Live
           </span>
           <Icon name="arrow-right" className={`w-3.5 h-3.5 transition-transform ${minimized ? "-rotate-90" : "rotate-90"}`} />
@@ -145,7 +145,7 @@ export default function LiveChatPanel({ industry, solutionSlug }: Props) {
           style={{ "--tw-ring-color": industry.accentColor } as React.CSSProperties}
           disabled={loading}
         />
-        <button
+        <button aria-label="Send"
           type="submit"
           disabled={loading || !input.trim()}
           className="w-8 h-8 rounded-md text-white flex items-center justify-center text-sm disabled:opacity-40 transition-opacity shrink-0"

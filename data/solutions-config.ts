@@ -104,14 +104,14 @@ export const packageModules: PackageModule[] = [
   {
     slug: "speed-optimization",
     name: "Speed Optimization",
-    description: "A one-time technical fix for a slow existing site, most local business sites take 8+ seconds on mobile.",
+    description: "A one-time technical fix for a slow existing site, so people are not left waiting on a phone.",
     oneTimeFrom: { A: 399, B: 199 },
   },
 ];
 
 export const bonusModule = {
   name: "Review Requests",
-  description: "Automatic post-appointment review requests, with unhappy customers routed to you privately, not to Google.",
+  description: "Automatic review requests after each appointment, sent to every customer, with a direct line to you if something went wrong.",
   monthly: { A: 39, B: 29 } as Record<IndustryTier, number>,
 };
 
@@ -183,7 +183,7 @@ export const industries: IndustryConfig[] = [
 export const solutions: SolutionConfig[] = [
   { slug: "ai-chatbot", title: "AI Chatbot & Receptionist", tagline: "Never miss a customer, even at 3am", description: "An AI-powered chatbot that answers customer questions, books appointments, and captures leads around the clock.", icon: "chat" },
   { slug: "booking-system", title: "Online Booking System", tagline: "Let customers book anytime, from anywhere", description: "A modern booking system that lets customers schedule appointments or request quotes directly from your website.", icon: "calendar" },
-  { slug: "speed-optimization", title: "Speed & Mobile Optimization", tagline: "A site that loads in under 2 seconds", description: "Most local business websites take 8+ seconds to load on mobile. This rebuilds for speed.", icon: "route" },
+  { slug: "speed-optimization", title: "Speed & Mobile Optimization", tagline: "A site built to load fast on a phone", description: "A slow site loses people on a phone. This rebuilds for speed.", icon: "route" },
   { slug: "website-rebuild", title: "Modern Website Rebuild", tagline: "A website that works as hard as you do", description: "A complete website rebuild with modern design, SEO optimization, and a conversion-focused layout.", icon: "badge" },
   { slug: "review-system", title: "Review & Reputation Management", tagline: "Turn happy customers into 5-star reviews", description: "Automatically send review requests after every appointment and build the reputation your business deserves.", icon: "star" },
 ];
@@ -495,7 +495,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:medico": {
     heroHeadline: "8 Seconds to Load.\n3 Seconds to Lose the Patient.",
-    heroSubheadline: "Most local practice websites take 8+ seconds to load on mobile. Most patients leave before it finishes. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses patients before it finishes loading. This is a technical rebuild for speed, not a redesign.",
     problemStory: "A patient searches 'emergency dentist near me' from their phone, in pain, in a hurry. Your site takes 9 seconds to load on mobile data. They're back on Google before your homepage finishes painting, tapping the practice listed below you instead.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local practice site",
@@ -686,14 +686,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the appointment, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when clients are happiest, not mid-appointment" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy clients are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All clients get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Clients tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 8, avgValue: 55, label: "per grooming session" },
     faqs: [
-      { question: "What if a client had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a client had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the appointment does the request go out?", answer: "Usually a few hours later, timed so it's not mid-visit but still fresh." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every appointment." },
@@ -735,7 +735,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:salon": {
     heroHeadline: "A Slow Site Loses Bookings\nBefore It Even Loads.",
-    heroSubheadline: "Most local salon websites take 8+ seconds to load on mobile. Most clients leave before it finishes. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses clients before it finishes loading. This is a technical rebuild for speed, not a redesign.",
     problemStory: "Someone searches 'balayage near me' on their phone. Your gallery of color work takes 8 seconds to load. They're gone before the first photo appears, back to scrolling Instagram instead.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local salon site",
@@ -806,14 +806,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the appointment, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when clients are happiest, not mid-appointment" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy clients are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All clients get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Clients tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 10, avgValue: 65, label: "per appointment" },
     faqs: [
-      { question: "What if a client had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a client had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the appointment does the request go out?", answer: "Usually a few hours later, timed so it's not mid-visit but still fresh." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every appointment." },
@@ -855,7 +855,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:trades": {
     heroHeadline: "Your Site Loads Slower\nThan the Van Down the Road.",
-    heroSubheadline: "Most local trade sites take 8+ seconds to load on mobile, right when someone's searching in an emergency. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses people right when someone's searching in an emergency. This is a technical rebuild for speed, not a redesign.",
     problemStory: "Someone's boiler just died. They search 'emergency plumber near me' on their phone, in a hurry. Your site takes 9 seconds to load. They're already calling the next name on the list before your homepage finishes.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local trade site",
@@ -926,14 +926,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the job, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when customers are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy customers are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All customers get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Customers tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 8, avgValue: 180, label: "per job" },
     faqs: [
-      { question: "What if a customer had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a customer had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the job does the request go out?", answer: "Usually a few hours later, timed so it's fresh but not intrusive." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every job." },
@@ -975,7 +975,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:restaurant": {
     heroHeadline: "Nobody Waits 8 Seconds\nFor a Menu to Load.",
-    heroSubheadline: "Most local restaurant sites take 8+ seconds to load on mobile, right when someone's deciding where to eat tonight. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses people right when someone's deciding where to eat tonight. This is a technical rebuild for speed, not a redesign.",
     problemStory: "A couple stands outside deciding where to eat. They pull up your menu on mobile data. It takes 8 seconds just to load the first photo. They walk to the restaurant next door instead, whose menu loaded instantly.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local restaurant site",
@@ -1046,14 +1046,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the visit, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when diners are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy diners are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All diners get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Diners tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 10, avgValue: 65, label: "per table visit" },
     faqs: [
-      { question: "What if a diner had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a diner had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the visit does the request go out?", answer: "Usually a few hours later, timed so it's fresh but not intrusive." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every visit." },
@@ -1095,7 +1095,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:cafe": {
     heroHeadline: "A Slow Menu Page\nSends Them Next Door.",
-    heroSubheadline: "Most local café sites take 8+ seconds to load on mobile, right when someone's deciding where to grab coffee. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses people right when someone's deciding where to grab coffee. This is a technical rebuild for speed, not a redesign.",
     problemStory: "Someone's standing outside deciding between two cafés. Yours takes 8 seconds to load the menu on their phone. They walk into the one next door instead, whose site loaded instantly.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local café site",
@@ -1166,14 +1166,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the visit, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when customers are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy customers are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All customers get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Customers tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 12, avgValue: 18, label: "per table visit" },
     faqs: [
-      { question: "What if a customer had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a customer had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the visit does the request go out?", answer: "Usually a few hours later, timed so it's fresh but not intrusive." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every visit." },
@@ -1215,7 +1215,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:fitness": {
     heroHeadline: "They Bounce Before Your Class\nSchedule Even Loads.",
-    heroSubheadline: "Most local gym sites take 8+ seconds to load on mobile, right when someone's checking today's class times. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses people right when someone's checking today's class times. This is a technical rebuild for speed, not a redesign.",
     problemStory: "Someone's deciding whether to try your 6pm class. They check the schedule on their phone on the way. It takes 8 seconds to load. They give up and go to the gym that already has an app that opens instantly.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local gym site",
@@ -1286,14 +1286,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the session, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when members are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy members are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All members get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Members tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 10, avgValue: 35, label: "per session" },
     faqs: [
-      { question: "What if a member had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a member had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the session does the request go out?", answer: "Usually a few hours later, timed so it's fresh but not intrusive." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every session." },
@@ -1335,7 +1335,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:moving": {
     heroHeadline: "A Slow Quote Page\nLoses the Job Before It Starts.",
-    heroSubheadline: "Most local moving company sites take 8+ seconds to load on mobile, right when someone's comparing quotes. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses people right when someone's comparing quotes. This is a technical rebuild for speed, not a redesign.",
     problemStory: "Someone's comparing five moving companies on their phone, tab after tab. Yours takes 9 seconds to load the quote form. They've already filled out a competitor's form before yours finishes loading.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local moving company site",
@@ -1406,14 +1406,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the move, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land once the dust settles, not mid-move" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy customers are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All customers get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Customers tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 5, avgValue: 550, label: "per move" },
     faqs: [
-      { question: "What if a customer had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a customer had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the move does the request go out?", answer: "Usually a day or two later, once everything's unpacked and settled." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every move." },
@@ -1485,7 +1485,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:automotive": {
     heroHeadline: "They Won't Wait 8 Seconds\nFor Your Booking Page to Load.",
-    heroSubheadline: "Most local garage sites take 8+ seconds to load on mobile, right when someone's trying to book an MOT before a deadline. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses people right when someone's trying to book an MOT before a deadline. This is a technical rebuild for speed, not a redesign.",
     problemStory: "Someone's MOT is due tomorrow. They search 'MOT near me' on their phone, in a hurry. Your site takes 9 seconds to load. They've already booked with the garage listed below you before yours finishes.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local garage site",
@@ -1556,14 +1556,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the service, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when customers are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy customers are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All customers get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Customers tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 10, avgValue: 120, label: "per service" },
     faqs: [
-      { question: "What if a customer had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a customer had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the service does the request go out?", answer: "Usually a few hours later, timed so it's fresh but not intrusive." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every service." },
@@ -1616,14 +1616,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the appointment, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when patients are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy patients are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All patients get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Patients tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 10, avgValue: 85, label: "per appointment" },
     faqs: [
-      { question: "What if a patient had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a patient had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the appointment does the request go out?", answer: "Usually a few hours later, timed so it's fresh but not intrusive." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every appointment." },
@@ -1676,14 +1676,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the session, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when clients are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy clients are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All clients get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Clients tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 5, avgValue: 200, label: "per custom piece" },
     faqs: [
-      { question: "What if a client had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a client had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the session does the request go out?", answer: "Usually a few hours later, timed so it's fresh but not intrusive." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every session." },
@@ -1736,14 +1736,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after gallery delivery, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land when clients are happiest" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy clients are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All clients get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Clients tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 3, avgValue: 450, label: "per booking" },
     faqs: [
-      { question: "What if a client had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a client had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after delivery does the request go out?", answer: "Usually a few days later, once they've had time to actually look through the gallery." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every delivered gallery." },
@@ -1815,7 +1815,7 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
   },
   "speed-optimization:med-spa": {
     heroHeadline: "A Slow Site Loses Consultations\nBefore It Even Loads.",
-    heroSubheadline: "Most local med spa websites take 8+ seconds to load on mobile. Most clients leave before it finishes. This is a technical rebuild for speed, not a redesign.",
+    heroSubheadline: "A slow site loses clients before it finishes loading. This is a technical rebuild for speed, not a redesign.",
     problemStory: "Someone searches 'Botox near me' on their phone. Your before/after gallery takes 8 seconds to load. They're gone before the first photo appears, back to scrolling Instagram instead.",
     painPoints: [
       "Mobile load time over 8 seconds on the average local clinic site",
@@ -1886,14 +1886,14 @@ RULES: Only use the facts given above. Never invent a price, dentist name, or me
     features: [
       { icon: "bell", title: "Automatic Requests", description: "A review request goes out right after the appointment, while it's fresh" },
       { icon: "chat", title: "Smart Timing", description: "Requests are timed to land once results have settled, not mid-appointment" },
-      { icon: "alert", title: "Private Routing", description: "Unhappy clients are routed to you privately first, not straight to Google" },
+      { icon: "alert", title: "Direct Line", description: "All clients get the same review link, plus a way to reach you directly if something went wrong" },
       { icon: "star", title: "Review Display", description: "Your best reviews get pulled onto your website automatically" },
       { icon: "chart", title: "Simple Reporting", description: "See exactly how many requests went out and how many converted" },
       { icon: "mobile", title: "One-Tap Reviews", description: "Clients tap a link and leave a review in under a minute" },
     ],
     roiDefaults: { missedPerWeek: 5, avgValue: 300, label: "per consultation" },
     faqs: [
-      { question: "What if a client had a bad experience?", answer: "They're routed to a private form first, so you hear about it before it becomes a public review." },
+      { question: "What if a client had a bad experience?", answer: "They get the same review link as everyone else, plus a direct line to you, so you can reply and put it right." },
       { question: "How soon after the appointment does the request go out?", answer: "Timed to land once results have settled, usually a week or two out for injectables." },
       { question: "Can I control which platform reviews go to?", answer: "Yes. Google is the default, but it can point wherever matters most to your business." },
       { question: "Do I need to do anything manually?", answer: "No. Once it's set up it runs automatically after every appointment." },

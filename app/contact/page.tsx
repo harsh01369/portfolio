@@ -7,29 +7,30 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   title: "Contact",
   description:
-    "Get in touch with Harsh Khetia. Taking on new web, AI, and automation projects.",
+    "Get in touch with Harsh Khetia. Open to full stack and AI roles, and to project work.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <AnimatedPageHeader
-        label="Contact"
-        title="Get in Touch"
-        description="Taking on new web, AI, and automation projects. Tell me what you're building."
+        label="contact"
+        title="Tell me what you need."
+        shape="ring"
+        description="Open to full stack and AI roles, and to project work. Tell me what you're building. I'll reply within a day, and I'll tell you straight if it's not a fit."
       />
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_300px]">
-        <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+      <div className="grid gap-px border border-white/10 bg-white/10 lg:grid-cols-[1fr_320px]">
+        <div className="bg-[#070909] p-6 sm:p-8">
           <ContactForm />
         </div>
 
-        <div className="space-y-6">
-          <div className="rounded-xl border border-border bg-surface p-5">
-            <h3 className="text-xs font-medium uppercase tracking-wider text-accent mb-3">
+        <div className="space-y-8 bg-[#070909] p-6 sm:p-8">
+          <div>
+            <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-teal-300/90">
               Email
-            </h3>
+            </h2>
             <a
               href={`mailto:${personal.email}`}
               className="text-sm text-text-secondary hover:text-text-primary transition-colors"
@@ -38,17 +39,17 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="rounded-xl border border-border bg-surface p-5">
-            <h3 className="text-xs font-medium uppercase tracking-wider text-accent mb-3">
+          <div>
+            <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-teal-300/90">
               Location
-            </h3>
+            </h2>
             <p className="text-sm text-text-secondary">{personal.location}</p>
           </div>
 
-          <div className="rounded-xl border border-border bg-surface p-5">
-            <h3 className="text-xs font-medium uppercase tracking-wider text-accent mb-3">
+          <div>
+            <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-teal-300/90">
               Socials
-            </h3>
+            </h2>
             <div className="space-y-2">
               <a
                 href={personal.github}

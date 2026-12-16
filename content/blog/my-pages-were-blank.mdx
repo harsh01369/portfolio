@@ -1,0 +1,44 @@
+---
+title: "My site looked fine. 60 of its pages arrived blank."
+date: "2026-12-16"
+excerpt: "One React hook made Next.js prerender 60 pages with nothing in them. How I found it, the change that fixed it, and the check I now run."
+tags: ["Next.js", "SSR", "SEO", "Debugging"]
+---
+
+In a browser every page looked right. Then I wrote a short script that reads each address in the sitemap the way a crawler without JavaScript does.
+
+It found three problems in 92 addresses: every one redirected before loading, 71 had no structured data, and 60 had no heading at all. Those 60 were not missing a heading. They were empty.
+
+## The cause
+
+The pages read a tracking value from the address bar with `useSearchParams()`:
+
+```tsx
+const searchParams = useSearchParams();
+const leadId = searchParams.get("lead");
+```
+
+During a static build, Next.js cannot know a query string. So everything up to the nearest `Suspense` boundary is left for the browser to draw, and my boundary had an empty fallback. The server sent the menu and the footer.
+
+## The fix
+
+Read the query after the page has mounted, so the content no longer depends on it:
+
+```tsx
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  setLeadId(params.get("lead"));
+}, []);
+```
+
+Removing the hook was not enough. The leftover `Suspense` wrapper still parked the content in a hidden block that only a script could reveal, which I only saw by loading the page with JavaScript turned off. So it went too.
+
+Prerendering then exposed one more thing: a chat demo stamped the current time while rendering, and the server's clock did not match the visitor's. That stamp now fills in after mounting.
+
+## What I check now
+
+- Read the raw HTML, not the rendered page.
+- Load it with JavaScript off.
+- Run the same check again after the fix, on the live site.
+
+All 92 addresses now load directly, with a heading and structured data.

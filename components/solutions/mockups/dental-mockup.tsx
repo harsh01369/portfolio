@@ -35,7 +35,7 @@ export default function DentalMockup() {
       {/* Top Bar */}
       <div className="bg-[#1e40af] text-white text-[10px] px-5 py-1.5 flex items-center justify-between">
         <span>Mon-Fri 8am-6pm | Sat 9am-2pm | Emergency 24/7</span>
-        <span className="font-medium">01onal 234 5678</span>
+        <span className="font-medium">(415) 555-0142</span>
       </div>
 
       {/* Navbar */}
@@ -69,12 +69,12 @@ export default function DentalMockup() {
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
             <span className="text-[10px] text-[#2563EB] font-medium">Accepting new patients</span>
           </div>
-          <h1 className="text-2xl font-bold text-[#0f172a] leading-tight">
+          <p className="text-2xl font-bold text-[#0f172a] leading-tight">
             Your Smile Deserves<br />
             <span className="text-[#2563EB]">Expert Care</span>
-          </h1>
+          </p>
           <p className="text-sm text-[#475569] mt-3 leading-relaxed max-w-sm">
-            Award-winning dental care in the heart of Manchester. From routine check-ups to complete smile makeovers.
+            Award-winning dental care in the heart of San Francisco. From routine check-ups to complete smile makeovers.
           </p>
           <div className="flex items-center gap-4 mt-4">
             <div className="flex -space-x-2">
@@ -111,7 +111,7 @@ export default function DentalMockup() {
           ].map((s, i) => (
             <div key={i}>
               <p className="text-sm font-bold text-[#2563EB]">{s.value}</p>
-              <p className="text-[9px] text-[#94a3b8]">{s.label}</p>
+              <p className="text-[9px] text-[#64748b]">{s.label}</p>
             </div>
           ))}
         </div>
@@ -146,7 +146,7 @@ export default function DentalMockup() {
                   <span className="text-lg">{s.icon}</span>
                   <div>
                     <p className="text-xs font-semibold text-[#0f172a]">{s.name}</p>
-                    <p className="text-[10px] text-[#94a3b8]">{s.duration}</p>
+                    <p className="text-[10px] text-[#64748b]">{s.duration}</p>
                   </div>
                 </div>
                 <div className="text-right">
@@ -175,7 +175,7 @@ export default function DentalMockup() {
               <div className="flex-1">
                 <p className="text-xs font-semibold text-[#0f172a]">{t.name}</p>
                 <p className="text-[10px] text-[#2563EB] font-medium">{t.role}</p>
-                <p className="text-[10px] text-[#94a3b8]">{t.specialty}</p>
+                <p className="text-[10px] text-[#64748b]">{t.specialty}</p>
               </div>
               <button className="px-2.5 py-1 text-[9px] font-medium border border-[#2563EB] text-[#2563EB] rounded-lg">Book</button>
             </div>
@@ -200,7 +200,7 @@ export default function DentalMockup() {
             <div key={i} className="p-3 rounded-xl bg-[#fafbfc] border border-[#f1f5f9]">
               <div className="flex items-center justify-between mb-1.5">
                 <p className="text-xs font-semibold text-[#0f172a]">{r.name}</p>
-                <p className="text-[9px] text-[#94a3b8]">{r.date}</p>
+                <p className="text-[9px] text-[#64748b]">{r.date}</p>
               </div>
               <div className="flex gap-0.5 mb-1.5">{[1,2,3,4,5].map(j => <span key={j} className="text-yellow-400 text-[10px]">★</span>)}</div>
               <p className="text-[10px] text-[#475569] leading-relaxed">&ldquo;{r.text}&rdquo;</p>
@@ -217,7 +217,7 @@ export default function DentalMockup() {
           </div>
           <div>
             <h3 className="text-sm font-bold text-[#0f172a]">Book an Appointment</h3>
-            <p className="text-[10px] text-[#94a3b8]">Choose your service, date, and time</p>
+            <p className="text-[10px] text-[#64748b]">Choose your service, date, and time</p>
           </div>
         </div>
         <div className="space-y-3">
@@ -250,7 +250,7 @@ export default function DentalMockup() {
           <button className="w-full py-3 bg-gradient-to-r from-[#2563EB] to-[#1d4ed8] text-white text-xs font-semibold rounded-xl shadow-lg shadow-[#2563EB]/25 hover:shadow-xl transition-all">
             Confirm Booking
           </button>
-          <p className="text-[9px] text-[#94a3b8] text-center">Free cancellation up to 24 hours before</p>
+          <p className="text-[9px] text-[#64748b] text-center">Free cancellation up to 24 hours before</p>
         </div>
       </div>
 
@@ -259,7 +259,7 @@ export default function DentalMockup() {
         <div className="rounded-xl bg-[#f1f5f9] p-4 flex items-center gap-3">
           <div className="w-10 h-10 rounded-lg bg-[#2563EB]/10 flex items-center justify-center text-lg">📍</div>
           <div>
-            <p className="text-xs font-semibold text-[#0f172a]">123 Deansgate, Manchester M3 2BQ</p>
+            <p className="text-xs font-semibold text-[#0f172a]">123 Market Street, San Francisco, CA 94103</p>
             <p className="text-[10px] text-[#475569]">Free parking available | Wheelchair accessible</p>
           </div>
         </div>
@@ -270,11 +270,11 @@ export default function DentalMockup() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold">Bright Smile Dental</p>
-            <p className="text-[9px] text-[#94a3b8]">Caring for Manchester&apos;s smiles since 2009</p>
+            <p className="text-[9px] text-[#64748b]">Caring for San Francisco&apos;s smiles since 2009</p>
           </div>
           <div className="flex gap-2">
             {["CQC", "BDA", "GDC"].map((b) => (
-              <span key={b} className="text-[8px] px-1.5 py-0.5 rounded border border-[#334155] text-[#94a3b8]">{b}</span>
+              <span key={b} className="text-[8px] px-1.5 py-0.5 rounded border border-[#334155] text-[#64748b]">{b}</span>
             ))}
           </div>
         </div>

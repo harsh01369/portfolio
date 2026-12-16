@@ -3,115 +3,55 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import HKLogo from "@/components/hk-logo";
 
+// the same frame as the home page: mark on the left, small caps menu on the right
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/solutions", label: "Solutions" },
+  { href: "/#films", label: "Films" },
+  { href: "/projects", label: "Work" },
+  { href: "/blog", label: "Writing" },
   { href: "/experience", label: "Experience" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About" },
 ];
+// someone reading about a website for their shop does not want a résumé
+const business = [
+  { href: "/solutions", label: "All services" },
+  { href: "/projects", label: "My work" },
+  { href: "/about", label: "About" },
+];
+const item = "font-mono text-[11px] uppercase tracking-[0.14em] transition";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
+  const shop = pathname.startsWith("/solutions");
+  const menu = shop ? business : links;
+  const tone = (href: string) => (pathname.startsWith(href) ? "text-teal-300" : "text-white/70 hover:text-white");
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b border-border bg-bg/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <Link href="/" className="group">
+    <nav aria-label="Main" className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#050606]/90 backdrop-blur-md">
+      <div className="flex h-16 items-center justify-between px-4 md:px-8">
+        <Link href="/" className="group flex items-center gap-3 py-2">
           <HKLogo />
+          <span className={`${item} hidden text-white sm:inline`}>Harsh Khetia</span>
         </Link>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-1">
-          {links.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3 py-2 text-sm rounded-md transition-colors ${
-                  active
-                    ? "text-text-primary bg-surface"
-                    : "text-text-secondary hover:text-text-primary hover:bg-surface"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <div className="flex items-center gap-5">
+          {menu.map((l) => (
+            <Link key={l.href} href={l.href} className={`${item} hidden py-3 md:inline ${tone(l.href)}`}>{l.label}</Link>
+          ))}
+          {!shop && <a href="/harsh-khetia-cv.pdf" className={`${item} py-3 text-white/70 hover:text-white`}>Résumé</a>}
+          <Link href="/contact" className={`${item} border border-white/30 px-3 py-2 hover:border-teal-300 hover:text-teal-200 ${pathname === "/contact" ? "text-teal-300" : "text-white/90"}`}>Contact</Link>
+          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={`${item} py-3 text-white/70 md:hidden`}>{open ? "Close" : "Menu"}</button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2.5 -mr-2.5 text-text-secondary hover:text-text-primary"
-          aria-label="Toggle menu"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          >
-            {mobileOpen ? (
-              <path d="M5 5l10 10M15 5L5 15" />
-            ) : (
-              <path d="M3 6h14M3 10h14M3 14h14" />
-            )}
-          </svg>
-        </button>
       </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden border-b border-border bg-bg"
-          >
-            <div className="px-6 py-4 space-y-1">
-              {links.map((link) => {
-                const active =
-                  link.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`block px-3 py-2 text-sm rounded-md transition-colors ${
-                      active
-                        ? "text-text-primary bg-surface"
-                        : "text-text-secondary hover:text-text-primary hover:bg-surface"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <ul className="border-t border-white/10 px-5 py-2 md:hidden">
+          {menu.map((l) => (
+            <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className={`${item} block py-3 ${tone(l.href)}`}>{l.label}</Link></li>
+          ))}
+        </ul>
+      )}
     </nav>
   );
 }

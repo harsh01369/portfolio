@@ -12,6 +12,8 @@ export interface BlogPost {
   tags: string[];
   readingTime: string;
   content: string;
+  /** the date shown is when the post was last updated, not first written */
+  updatedOnly?: boolean;
 }
 
 export interface BlogFrontmatter {
@@ -21,6 +23,7 @@ export interface BlogFrontmatter {
   excerpt?: string;
   tags?: string[];
   readingTime?: string;
+  updatedOnly?: boolean;
 }
 
 function calculateReadingTime(content: string): string {
@@ -49,6 +52,7 @@ export function getAllPosts(): BlogPost[] {
       tags: frontmatter.tags || [],
       readingTime: frontmatter.readingTime || calculateReadingTime(content),
       content,
+      updatedOnly: frontmatter.updatedOnly,
     };
   });
 
@@ -73,5 +77,6 @@ export function getPostBySlug(slug: string): BlogPost | null {
     tags: frontmatter.tags || [],
     readingTime: frontmatter.readingTime || calculateReadingTime(content),
     content,
+    updatedOnly: frontmatter.updatedOnly,
   };
 }

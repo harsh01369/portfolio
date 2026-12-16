@@ -33,10 +33,10 @@ export default function FitnessMockup() {
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#7C3AED]/20 to-transparent" />
         <div className="relative px-5 py-10 text-center">
-          <h1 className="text-3xl font-black uppercase tracking-tighter leading-none">
+          <p className="text-3xl font-black uppercase tracking-tighter leading-none">
             Transform<br /><span className="text-[#7C3AED]">Your Body</span>
-          </h1>
-          <p className="text-xs text-[#888] mt-3">Manchester&apos;s most results-driven gym. 30+ classes per week.</p>
+          </p>
+          <p className="text-xs text-[#888] mt-3">Nashville&apos;s most results-driven gym. 30+ classes per week.</p>
           <div className="flex justify-center gap-8 mt-5">
             {[{ v: "500+", l: "Members" }, { v: "30+", l: "Classes/wk" }, { v: "4.8★", l: "Rating" }].map((s, i) => (
               <div key={i} className="text-center">

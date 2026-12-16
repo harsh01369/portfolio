@@ -1,6 +1,7 @@
 ---
 title: "Building a Content Automation Engine for Four Social Platforms"
-date: "2025-02-10"
+date: "2026-12-16"
+updatedOnly: true
 excerpt: "How I built a multi-platform content engine that generates Instagram cards, Pinterest pins, and Twitter threads from a single data source using Puppeteer and platform APIs."
 readingTime: "9 min read"
 tags: ["Automation", "Puppeteer", "Social Media", "Content", "APIs"]
@@ -54,7 +55,7 @@ The engine also handles Instagram DM replies using Groq's LLM API. When a follow
 
 ## What Was Tricky
 
-**Story carousel formatting** took several iterations. The slides need to be readable on a phone screen, which means 26px font size, a maximum of 700 characters per slide, and paragraph breaks rendered as `<br><br>` rather than actual paragraph elements. Getting the text to flow naturally across 7 slides while respecting these constraints required careful splitting logic.
+**Story carousel formatting** took several iterations. The slides need to be readable on a phone screen, which means 26px font size, a maximum of 700 characters per slide, and paragraph breaks rendered as `<br><br>` in place of paragraph elements. Getting the text to flow naturally across 7 slides while respecting these constraints required careful splitting logic.
 
 **Cross-platform content deduplication** was harder than expected. The same underlying data needs to produce distinct content for each platform. If someone follows the account on both Instagram and Twitter, they should not see identical content. Each platform extractor pulls from different fields and presents the data from a different angle.
 

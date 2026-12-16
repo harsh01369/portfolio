@@ -16,18 +16,19 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <PageSchema type="CollectionPage" name="Blog" path="/blog" description="Posts on full stack development, AI pipelines, payment systems and software architecture." />
       <AnimatedPageHeader
-        label="Writing"
-        title="Blog"
+        label="writing"
+        title="Things I have written up."
+        shape="stack"
         description="Writing about things I have built and lessons learned along the way."
       />
 
       {posts.length === 0 ? (
         <p className="text-text-secondary">No posts yet. Check back soon.</p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
           {posts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}

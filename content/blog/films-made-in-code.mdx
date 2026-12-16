@@ -1,0 +1,28 @@
+---
+title: "Films made in code: how my video pipeline works"
+date: "2026-12-16"
+excerpt: "Script first, then voice, then every scene drawn as a function of time and timed to the spoken words. Machine checks at the end, then my own eyes."
+tags: ["Motion", "Three.js", "Canvas", "Video"]
+---
+
+The films on this site are not edited in a video editor. They are programs. Give one a time, and it draws the frame for that moment.
+
+## The order
+
+1. **Script.** If it does not hold up read aloud, no animation will save it.
+2. **Voice.** The narration is generated or recorded before any picture exists.
+3. **Timing from the voice.** A speech model returns the moment each word is spoken. Scenes hang on those moments, so a number lands as it is said.
+4. **Scenes as functions of time.** Each one is code, in canvas or Three.js, with no state carried between frames. The same input always draws the same picture.
+5. **Sound.** Music and effects are built on the same timing and kept well under the narrator.
+6. **Checks.** Loudness is measured and set for phones, and the file is scanned for frames that freeze.
+7. **Looking.** Then I look at the frames, which is where most of the real faults are.
+
+## Why code
+
+A word changes, and the whole film re-times itself. A number is wrong, and I fix one line. A landscape film needs a phone version, and the layout is a rule, not a day of dragging things.
+
+It also has limits. Code makes exact motion easy and lively drawing hard. A character who has to act takes far more work than a chart that has to move.
+
+## What gets thrown away
+
+Plenty. A script that is only a list of facts goes. A scene that looks like a slide goes. A picture that is technically correct and dull goes. The checks catch the measurable faults. Taste has to catch the rest.

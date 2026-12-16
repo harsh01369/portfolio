@@ -1,84 +1,47 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import type { SolutionIndustryContent, IndustryConfig, SolutionConfig } from "@/data/solutions-config";
 import { getPricing } from "@/data/solutions-config";
+import { tag, h2, primary } from "./ui";
 
 export default function ROICalculator({ content, industry, solution }: { content: SolutionIndustryContent; industry: IndustryConfig; solution: SolutionConfig }) {
   const [missed, setMissed] = useState(content.roiDefaults.missedPerWeek);
   const [avg, setAvg] = useState(content.roiDefaults.avgValue);
   const monthly = missed * avg * 4.33;
-  const annual = monthly * 12;
   const priced = getPricing(solution.slug, industry.slug);
-  // One-time solutions don't have a monthly cost to compare against, show weeks to
-  // payback on the one-time fee instead of a "Nx over per month" multiple.
-  const cost = priced.kind === "one-time" ? (priced.oneTimeLow ?? 0) : (priced.monthly ?? 0);
-  const payMultiple = monthly / cost;
-  const weekly = monthly / 4.33;
-  const weeksToPayback = weekly > 0 ? cost / weekly : 0;
+  const once = priced.kind === "one-time";
+  const cost = once ? (priced.oneTimeLow ?? 0) : (priced.monthly ?? 0);
+  const visits = Math.max(1, Math.ceil(cost / avg));
+  const weeks = Math.ceil(cost / (missed * avg));
+
+  const slider = (label: string, value: string, v: number, min: number, max: number, step: number, set: (n: number) => void) => (
+    <label className="block">
+      <span className="flex justify-between gap-4 text-sm text-white/70"><span>{label}</span><span className="font-medium text-white">{value}</span></span>
+      <input type="range" min={min} max={max} step={step} value={v} onChange={(e) => set(Number(e.target.value))} className="mt-3 w-full accent-teal-400" />
+    </label>
+  );
 
   return (
     <div>
-      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: industry.accentColor }}>The Numbers</p>
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#0f172a] mb-2">See What You Could Be Losing</h2>
-        <p className="text-[#475569] mb-8">Rough numbers, adjust the sliders to match your business.</p>
-      </motion.div>
-      <div className="space-y-8">
-          <div className="space-y-8">
-            <div>
-              <div className="flex justify-between text-sm mb-2">
-                <span className="text-[#475569]">Missed customers per week</span>
-                <span className="font-semibold text-[#0f172a]">{missed}</span>
-              </div>
-              <input type="range" min={1} max={30} value={missed} onChange={(e) => setMissed(Number(e.target.value))}
-                className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                style={{ background: `linear-gradient(to right, ${industry.accentColor} ${((missed - 1) / 29) * 100}%, #e2e8f0 ${((missed - 1) / 29) * 100}%)` }} />
-            </div>
-            <div>
-              <div className="flex justify-between text-sm mb-2">
-                <span className="text-[#475569]">Average value {content.roiDefaults.label}</span>
-                <span className="font-semibold text-[#0f172a]">${avg}</span>
-              </div>
-              <input type="range" min={10} max={500} step={5} value={avg} onChange={(e) => setAvg(Number(e.target.value))}
-                className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                style={{ background: `linear-gradient(to right, ${industry.accentColor} ${((avg - 10) / 490) * 100}%, #e2e8f0 ${((avg - 10) / 490) * 100}%)` }} />
-            </div>
-            <p className="text-xs text-[#94a3b8]">These are illustrative estimates to think through the numbers, not a guarantee.</p>
-          </div>
-          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="p-8 rounded-lg border border-[#e2e8f0] bg-white">
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-[#475569]">Estimated monthly revenue at stake</span>
-                <span className="text-2xl font-bold text-[#0f172a]">${Math.round(monthly).toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-[#475569]">Estimated annual revenue at stake</span>
-                <span className="text-lg font-semibold text-[#334155]">${Math.round(annual).toLocaleString()}</span>
-              </div>
-              <hr className="border-[#e2e8f0]" />
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-[#475569]">Solution investment</span>
-                <span className="text-sm font-medium text-[#0f172a]">
-                  {priced.kind === "one-time" ? `from $${cost.toLocaleString()} one-time` : `from $${cost}/month`}
-                </span>
-              </div>
-            </div>
-            <div className="mt-6 pt-6 border-t border-[#e2e8f0]">
-              <p className="text-sm text-[#334155] mb-4">
-                {priced.kind === "one-time" ? (
-                  <>At these numbers, the one-time fee is covered in roughly <span className="font-semibold" style={{ color: industry.accentColor }}>{weeksToPayback >= 1 ? `${Math.ceil(weeksToPayback)} weeks` : "under a week"}</span> by recovering just the customers on the slider above.</>
-                ) : (
-                  <>At these numbers, the monthly investment is covered roughly <span className="font-semibold" style={{ color: industry.accentColor }}>{payMultiple >= 1 ? `${payMultiple.toFixed(1)}x over` : "in part"}</span> by recovering just the customers on the slider above.</>
-                )}
-              </p>
-              <button onClick={() => document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" })}
-                className="w-full py-3.5 rounded-md text-white font-bold text-sm uppercase tracking-wide hover:opacity-90 transition-opacity" style={{ backgroundColor: industry.accentColor }}>
-                Get Started
-              </button>
-            </div>
-          </motion.div>
+      <p className={tag}>your numbers</p>
+      <h2 className={h2}>What might be slipping away?</h2>
+      <p className="mt-4 text-[15px] leading-relaxed text-white/65">Move the sliders to match your business. This is a rough sum, not a promise.</p>
+      <div className="mt-8 space-y-6">
+        {slider("Missed customers a week", String(missed), missed, 1, 30, 1, setMissed)}
+        {slider(`Average value ${content.roiDefaults.label}`, `$${avg}`, avg, 10, 500, 5, setAvg)}
+      </div>
+      <div className="mt-8 border border-white/10 bg-[#070909] p-6">
+        <dl>
+          <div className="flex items-baseline justify-between gap-4"><dt className="text-sm text-white/65">At stake each month</dt><dd className="text-3xl font-medium tracking-tight">${Math.round(monthly).toLocaleString()}</dd></div>
+          <div className="mt-3 flex items-baseline justify-between gap-4"><dt className="text-sm text-white/65">{once ? "One-time price from" : "Monthly price"}</dt><dd className="text-lg text-white/85">${cost.toLocaleString()}</dd></div>
+        </dl>
+        <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-relaxed text-white/75">
+          {once
+            ? `On these numbers, the one-time price is about ${weeks === 1 ? "a week" : `${weeks} weeks`} of what is at stake.`
+            : `At your average value, ${visits === 1 ? "one recovered customer covers" : `${visits} recovered customers cover`} the monthly price.`}
+        </p>
+        <button type="button" onClick={() => document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" })} className={`${primary} mt-5 w-full`}>Get started</button>
       </div>
     </div>
   );

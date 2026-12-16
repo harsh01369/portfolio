@@ -19,10 +19,10 @@ export const experiences: Experience[] = [
     description: [
       "Designed and shipped a full-stack spiritual tech platform with React 19, Express 5, PostgreSQL, Prisma, and Firebase Auth.",
       "Integrated dual payment processing: Stripe for international transactions and Instamojo for India-based users.",
-      "Automated SEO indexing with a Puppeteer build step that turns 940+ pages into static HTML without an SSR framework.",
+      "Made 2,300+ pages readable to search engines with a Puppeteer build step that renders each one to static HTML.",
       "Developed a content automation pipeline that generated social media assets across 4 platforms with Brevo handling email delivery.",
       "Social reach across the brand is 1M+, driven by automated content scheduling and data-driven publishing.",
-      "Organic search clicks grew from 76 in the first 30 days after launch to 2,394 in November 2026 (Search Console).",
+      "All growth is organic, with no paid ads: search clicks grew from 76 in the first 30 days after launch to 2,394 in November 2026 (Search Console).",
     ],
     technologies: [
       "React 19",
@@ -69,16 +69,6 @@ export const experiences: Experience[] = [
       "Completed 4-week IT placement covering business analysis and technical problem-solving with senior consultants.",
     ],
     technologies: ["Business Analysis", "IT Consulting"],
-  },
-  {
-    title: "Team Supervisor",
-    company: "SPAR",
-    location: "Manchester, UK",
-    period: "Sep 2023 - Present",
-    type: "work",
-    description: [
-      "Managed customer service operations handling 100+ daily interactions with 95% first-contact resolution.",
-    ],
   },
   {
     title: "BSc (Hons) Computer Science",

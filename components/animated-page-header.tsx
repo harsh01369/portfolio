@@ -1,59 +1,25 @@
-"use client";
+import DotField, { type Shape } from "./dot-field";
 
-import { motion } from "framer-motion";
-
-interface AnimatedPageHeaderProps {
-  label?: string;
-  title: string;
-  description?: string;
-}
-
-export default function AnimatedPageHeader({
+/** The heading every inner page opens with, in the home page's type. */
+export default function PageHeader({
   label,
   title,
   description,
-}: AnimatedPageHeaderProps) {
+  shape = "sphere",
+}: {
+  label?: string;
+  title: string;
+  description?: string;
+  shape?: Shape;
+}) {
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: 0.12 } },
-      }}
-      className="mb-14"
-    >
-      {label && (
-        <motion.p
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-          }}
-          className="text-sm font-medium text-accent mb-3"
-        >
-          {label}
-        </motion.p>
-      )}
-      <motion.h1
-        variants={{
-          hidden: { opacity: 0, y: 20 },
-          visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-        }}
-        className="text-4xl font-bold tracking-tight sm:text-5xl gradient-text"
-      >
-        {title}
-      </motion.h1>
-      {description && (
-        <motion.p
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-          }}
-          className="mt-4 text-lg text-text-secondary max-w-2xl"
-        >
-          {description}
-        </motion.p>
-      )}
-    </motion.div>
+    <header className="relative mb-14 border-b border-white/10 pb-12 md:pb-16">
+      <DotField shape={shape} className="absolute -top-10 right-0 hidden h-72 w-72 md:block" />
+      <div className="relative">
+        {label && <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal-300/90">{label}</p>}
+        <h1 className="mt-4 max-w-3xl text-5xl font-medium leading-[0.98] tracking-[-0.04em] text-white md:text-7xl">{title}</h1>
+        {description && <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">{description}</p>}
+      </div>
+    </header>
   );
 }

@@ -1,6 +1,28 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 const BASE_URL = "https://www.harshkhetia.dev";
+
+// what search results have room for
+function fit(text: string, max: number) {
+  const t = text.trim();
+  if (t.length <= max) return t;
+  const sentences = t.split(/(?<=[.!?])\s+/);
+  let out = "";
+  for (const s of sentences) {
+    if ((out + " " + s).trim().length > max) break;
+    out += " " + s;
+  }
+  if (out.trim().length >= 70) return out.trim();
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:-]+$/, "") + "…";
+}
+
+function pageTitle(title: string): Metadata["title"] {
+  if (title.includes("Harsh Khetia")) return { absolute: fit(title, 65) };
+  return `${title} | Harsh Khetia`.length <= 65 ? title : { absolute: fit(title, 65) };
+}
 
 const DEFAULT_IMAGE = {
   url: "/og-card.png",
@@ -8,6 +30,12 @@ const DEFAULT_IMAGE = {
   height: 630,
   alt: "Harsh Khetia, full-stack and AI engineer",
 };
+
+// each page's own share card, drawn by scripts/og_cards.py; the site card until there is one
+function shareCard(path: string) {
+  const name = path.replace(/^\//, "").replace(/\//g, "--");
+  return name && existsSync(join(process.cwd(), "public", "og", `${name}.jpg`)) ? `/og/${name}.jpg` : null;
+}
 
 export function createMetadata({
   title,
@@ -21,25 +49,27 @@ export function createMetadata({
   image?: string;
 }): Metadata {
   const url = `${BASE_URL}${path}`;
+  const summary = fit(description.length < 70 ? `${description.replace(/[.\s]+$/, "")}. By Harsh Khetia, full stack and AI engineer.` : description, 160);
   // A page's openGraph replaces the one in the root layout, so every field
   // the preview card needs has to be set here too.
-  const card = image ? { url: image, width: 1200, height: 630, alt: title } : DEFAULT_IMAGE;
+  const own = image ?? shareCard(path);
+  const card = own ? { url: own, width: 1200, height: 630, alt: title } : DEFAULT_IMAGE;
   return {
-    title,
-    description,
+    title: pageTitle(title),
+    description: summary,
     openGraph: {
       type: "website",
       locale: "en_GB",
       siteName: "Harsh Khetia",
       title,
-      description,
+      description: summary,
       url,
       images: [card],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: summary,
       images: [card.url],
     },
     alternates: {
@@ -50,7 +80,7 @@ export function createMetadata({
 
 export function createJsonLd(data: Record<string, unknown>) {
   return {
-    __html: JSON.stringify(data),
+    __html: JSON.stringify(data).replace(/</g, "\\u003c"),
   };
 }
 
@@ -61,7 +91,10 @@ export const personJsonLd = {
   url: BASE_URL,
   image: `${BASE_URL}/og-card.png`,
   jobTitle: "Full Stack Developer & AI Engineer",
-  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  address: [
+    { "@type": "PostalAddress", addressLocality: "Manchester", addressCountry: "GB" },
+    { "@type": "PostalAddress", addressCountry: "IN" },
+  ],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "University Academy 92 (Lancaster University)",
@@ -94,7 +127,9 @@ export function blogPostJsonLd({
   description,
   date,
   slug,
+  updatedOnly,
 }: {
+  updatedOnly?: boolean;
   title: string;
   description: string;
   date: string;
@@ -105,7 +140,7 @@ export function blogPostJsonLd({
     "@type": "BlogPosting",
     headline: title,
     description,
-    datePublished: date,
+    ...(updatedOnly ? {} : { datePublished: date }),
     dateModified: date,
     url: `${BASE_URL}/blog/${slug}`,
     mainEntityOfPage: `${BASE_URL}/blog/${slug}`,

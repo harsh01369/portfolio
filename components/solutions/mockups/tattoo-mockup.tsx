@@ -62,10 +62,10 @@ export default function TattooMockup() {
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#DC2626]/10 via-transparent to-transparent" />
         <div className="relative px-5 py-12 text-center">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-[#DC2626] mb-3">Manchester&apos;s Premier Tattoo Studio</p>
-          <h1 className="text-3xl font-black uppercase tracking-tight leading-none" style={{ fontFamily: "Georgia, serif" }}>
+          <p className="text-[10px] uppercase tracking-[0.4em] text-[#DC2626] mb-3">Phoenix&apos;s Premier Tattoo Studio</p>
+          <p className="text-3xl font-black uppercase tracking-tight leading-none" style={{ fontFamily: "Georgia, serif" }}>
             Your Story.<br />Our Ink.
-          </h1>
+          </p>
           <p className="text-xs text-[#666] mt-3 max-w-xs mx-auto">
             Award-winning custom tattoos. Three artists. One mission: turning your vision into art.
           </p>

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { type SolutionConfig, type IndustrySlug, industries } from "@/data/solutions-config";
 import { getContentFor, getIndustryBySlug, isValidIndustrySlug } from "@/lib/solutions";
 import IndustryTabs from "./industry-tabs";
@@ -15,8 +14,7 @@ import SolutionProof from "./solution-proof";
 import SolutionFAQ from "./solution-faq";
 import PackageBuilder from "./package-builder";
 import MockupSection from "./mockup-section";
-import SolutionStatementBand from "./solution-statement-band";
-import Icon from "./icon";
+import PageHeader from "@/components/animated-page-header";
 
 interface Props { solution: SolutionConfig; initialIndustry: IndustrySlug | null; }
 
@@ -51,26 +49,15 @@ export default function SolutionPageContent({ solution, initialIndustry }: Props
   // No industry chosen yet, ask, instead of silently defaulting to one.
   if (!selectedIndustry) {
     return (
-      <div className="solutions-theme relative z-10">
-        <div className="min-h-screen bg-white flex items-center justify-center py-24">
-          <div className="mx-auto max-w-3xl px-6 text-center">
-            <div className="w-14 h-14 mx-auto rounded-lg bg-[#eff6ff] text-[#2563eb] flex items-center justify-center mb-6">
-              <Icon name={solution.icon} className="w-7 h-7" />
-            </div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-2">{solution.title}</p>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#0f172a] mb-4">What kind of business is this for?</h1>
-            <p className="text-[#475569] mb-10 max-w-xl mx-auto">Pick your industry and I&apos;ll show you a working example built for it, not a generic demo.</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {industries.map((ind) => (
-                <button key={ind.slug} onClick={() => choose(ind.slug)}
-                  className="p-4 rounded-lg border border-[#e2e8f0] hover:border-current text-left transition-colors"
-                  style={{ color: ind.accentColor }}>
-                  <span className="block text-sm font-semibold text-[#0f172a]">{ind.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+      <div className="solutions-theme mx-auto max-w-6xl px-6 py-16 sm:py-24">
+        <PageHeader label={solution.title} title="What kind of business is it?" description="Pick yours and you will see an example made for it." shape="lattice" />
+        <ul className="grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
+          {industries.map((ind) => (
+            <li key={ind.slug} className="bg-[#070909]">
+              <button type="button" onClick={() => choose(ind.slug)} className="block h-full w-full p-4 text-left text-base sm:p-6 sm:text-lg text-white/85 transition hover:bg-[#0c1212] hover:text-teal-200">{ind.label} →</button>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }
@@ -79,33 +66,24 @@ export default function SolutionPageContent({ solution, initialIndustry }: Props
   const content = getContentFor(solution.slug, selectedIndustry);
 
   return (
-    <div className="solutions-theme relative z-10" style={{ "--industry-accent": industry.accentColor, "--industry-accent-dark": industry.accentDark, "--industry-accent-light": industry.accentLight } as React.CSSProperties}>
-      <div className="min-h-screen bg-white">
-        <div className="sticky top-16 z-30 bg-white/90 backdrop-blur-sm border-b border-[#e2e8f0]">
-          <div className="mx-auto max-w-5xl px-6 py-3">
-            <IndustryTabs selected={selectedIndustry} onSelect={choose} />
+    <div className="solutions-theme" style={{ "--industry-accent": industry.accentColor, "--industry-accent-dark": industry.accentDark, "--industry-accent-light": industry.accentLight } as React.CSSProperties}>
+      <div className="sticky top-16 z-30 border-b border-white/10 bg-[#050606]/95 backdrop-blur-md">
+        <div className="mx-auto max-w-6xl px-6 py-2"><IndustryTabs selected={selectedIndustry} onSelect={choose} /></div>
+      </div>
+      <div key={selectedIndustry}>
+        <SolutionHero content={content} industry={industry} solution={solution} />
+        <MockupSection industry={industry} solution={solution} />
+        <section className="border-b border-white/10 py-20">
+          <div className="mx-auto grid max-w-6xl items-start gap-14 px-6 lg:grid-cols-2">
+            <SolutionProblem content={content} />
+            <ROICalculator content={content} industry={industry} solution={solution} />
           </div>
-        </div>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={selectedIndustry} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
-            <SolutionHero content={content} industry={industry} solution={solution} />
-            <MockupSection industry={industry} solution={solution} />
-            <SolutionStatementBand industry={industry} />
-            <section className="py-16 border-b border-[#e2e8f0]" style={{ backgroundColor: industry.accentLight }}>
-              <div className="mx-auto max-w-6xl px-6">
-                <div className="grid gap-12 lg:grid-cols-2 items-start">
-                  <SolutionProblem content={content} industry={industry} />
-                  <ROICalculator content={content} industry={industry} solution={solution} />
-                </div>
-              </div>
-            </section>
-            <SolutionFeatures content={content} industry={industry} />
-            <PackageBuilder industry={industry} leadId={leadId} campaign={campaign} />
-            <SolutionHowItWorks />
-            <SolutionFAQ content={content} />
-            <SolutionProof content={content} industry={industry} />
-          </motion.div>
-        </AnimatePresence>
+        </section>
+        <SolutionFeatures content={content} />
+        <PackageBuilder industry={industry} leadId={leadId} campaign={campaign} />
+        <SolutionHowItWorks />
+        <SolutionFAQ content={content} />
+        <SolutionProof content={content} />
       </div>
     </div>
   );

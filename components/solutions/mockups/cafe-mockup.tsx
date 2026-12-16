@@ -47,10 +47,10 @@ export default function CafeMockup() {
       {/* Hero */}
       <div className="relative overflow-hidden" style={{ backgroundColor: "#ede4d6" }}>
         <div className="px-5 py-10 text-center">
-          <p className="text-[9px] uppercase tracking-[0.4em] text-[#92400E]">Est. 2019 - Manchester</p>
-          <h1 className="text-2xl font-bold text-[#0f172a] mt-2" style={{ fontFamily: "Georgia, serif" }}>
+          <p className="text-[9px] uppercase tracking-[0.4em] text-[#92400E]">Est. 2019 - Portland</p>
+          <p className="text-2xl font-bold text-[#0f172a] mt-2" style={{ fontFamily: "Georgia, serif" }}>
             Your Neighbourhood<br /><span className="text-[#92400E]">Coffee Shop</span>
-          </h1>
+          </p>
           <p className="text-xs text-[#78716c] mt-3">Specialty coffee. Homemade food. Good vibes.</p>
           <div className="flex justify-center gap-5 mt-4 text-[10px] text-[#78716c]">
             <span>⭐ 4.8 rated</span><span>|</span><span>Dog friendly 🐕</span>

@@ -1,6 +1,7 @@
 ---
 title: "Building a 7-Stage AI News Pipeline from Scratch"
-date: "2024-12-20"
+date: "2026-12-16"
+updatedOnly: true
 excerpt: "How GeoThreadBot fetches from 3 concurrent sources, analyses content with SpaCy and BART, verifies facts against credible sources, and publishes to Twitter."
 readingTime: "8 min read"
 tags: ["Python", "NLP", "AI", "SpaCy", "Pipeline"]
@@ -16,7 +17,7 @@ Each fetcher normalises its output into a common format so the rest of the pipel
 
 ## Stage 2: Language Detection and Translation
 
-Not everything arrives in English. The pipeline uses langdetect to identify the source language across 12+ languages, then deep-translator handles auto-translation to English for anything that is not already in it. This keeps the downstream NLP stages working with a single language rather than needing multilingual models for every step.
+Not everything arrives in English. The pipeline uses langdetect to identify the source language across 12+ languages, then deep-translator handles auto-translation to English for anything that is not already in it. This keeps the downstream NLP stages working with one language, so no step needs a multilingual model.
 
 ## Stage 3: NLP Filtering
 
@@ -26,7 +27,7 @@ Content that scores below the relevance threshold gets dropped here. There is no
 
 ## Stage 4: Summarisation with BART
 
-The facebook/bart-large-cnn model generates summaries of content that made it through the filter. I lazy-load the model on first use rather than at startup, which keeps the initial boot time fast and avoids loading a large transformer model into memory for pipeline runs where no new content passes the filter.
+The facebook/bart-large-cnn model generates summaries of content that made it through the filter. I lazy-load the model on first use, not at startup, which keeps the initial boot time fast and avoids loading a large transformer model into memory for pipeline runs where no new content passes the filter.
 
 NLTK handles sentence tokenisation and key point extraction before the content hits BART. Breaking the text into sentences first gives better control over what goes into the summariser and what comes out. The summaries need to be tight enough for Twitter threads, so every word matters.
 
@@ -42,7 +43,7 @@ Automated fact-checking has limits. A Flask API serves a moderation queue where 
 
 ## Stage 7: Publishing to Twitter/X
 
-The tweepy client posts approved content to Twitter/X. Each post stays within the 280-character limit, includes domain-relevant hashtags, and cites the original sources. The publisher formats everything to fit the constraints rather than truncating, which means the summarisation in Stage 4 has to produce output that is already close to the right length.
+The tweepy client posts approved content to Twitter/X. Each post stays within the 280-character limit, includes domain-relevant hashtags, and cites the original sources. The publisher formats everything to fit the limits without cutting text off, so the summarisation in Stage 4 has to produce output that is already close to the right length.
 
 ## The Refactoring
 
@@ -58,4 +59,4 @@ I wrote 19 unit tests with pytest, mocking the external APIs so the test suite r
 
 Python glues everything together. TensorFlow and Hugging Face Transformers power the BART summarisation. SpaCy, VADER, and NLTK handle the NLP filtering. Tweepy, the YouTube APIs, and feedparser cover data collection. Flask serves the moderation API. SQLite stores state. The whole thing runs on a configurable cron schedule.
 
-The hardest part was not any single stage. It was getting them to work together reliably, handling failures gracefully when an API goes down or a source changes its format, and making sure the pipeline could resume from where it left off rather than reprocessing everything from scratch.
+The hardest part was not any single stage. It was getting them to work together reliably, handling failures gracefully when an API goes down or a source changes its format, and making sure the pipeline could resume from where it left off without processing everything again.

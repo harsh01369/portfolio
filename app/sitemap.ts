@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { getAllPosts } from "@/lib/mdx";
-import { solutions } from "@/data/solutions-config";
-import { getIndustrySlugs } from "@/lib/solutions";
 
 const BASE_URL = "https://www.harshkhetia.dev";
 
@@ -30,25 +28,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const industrySlugs = getIndustrySlugs();
-
-  const solutionRoutes = [
-    { url: `${BASE_URL}/solutions`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.9 },
-    ...solutions.flatMap((s) => [
-      {
-        url: `${BASE_URL}/solutions/${s.slug}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      },
-      ...industrySlugs.map((industry) => ({
-        url: `${BASE_URL}/solutions/${s.slug}/${industry}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.75,
-      })),
-    ]),
-  ];
-
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes, ...solutionRoutes];
+  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
 }

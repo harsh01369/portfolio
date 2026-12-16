@@ -49,9 +49,9 @@ export default function PetCareMockup() {
           <div className="inline-flex items-center gap-1.5 bg-white/70 backdrop-blur-sm border border-[#a7f3d0] rounded-full px-3 py-1 mb-4">
             <span className="text-[10px] text-[#059669] font-medium">500+ happy pets groomed</span>
           </div>
-          <h1 className="text-2xl font-bold text-[#0f172a] leading-tight">
+          <p className="text-2xl font-bold text-[#0f172a] leading-tight">
             Happy Pets,<br /><span className="text-[#059669]">Happy Owners</span> 🐾
-          </h1>
+          </p>
           <p className="text-xs text-[#475569] mt-3 max-w-sm">
             Professional grooming with genuine love and care. Every pet leaves looking and feeling their best.
           </p>
@@ -88,11 +88,11 @@ export default function PetCareMockup() {
                   <p className="text-xs font-semibold text-[#0f172a]">{s.name}</p>
                   {s.tag && <span className="text-[7px] font-bold px-1.5 py-0.5 rounded-full bg-[#ecfdf5] text-[#059669]">{s.tag}</span>}
                 </div>
-                <p className="text-[9px] text-[#94a3b8]">{s.desc}</p>
+                <p className="text-[9px] text-[#64748b]">{s.desc}</p>
               </div>
               <div className="text-right shrink-0">
                 <p className="text-xs font-bold text-[#059669]">{s.price}</p>
-                <p className="text-[8px] text-[#94a3b8]">{s.time}</p>
+                <p className="text-[8px] text-[#64748b]">{s.time}</p>
               </div>
             </div>
           ))}
@@ -114,7 +114,7 @@ export default function PetCareMockup() {
                 <div className="flex-1">
                   <p className="text-xs font-semibold">{p.name} the {p.breed}</p>
                   <p className="text-[9px] text-[#059669]">{p.service}</p>
-                  <p className="text-[8px] text-[#94a3b8]">Owner: {p.owner}</p>
+                  <p className="text-[8px] text-[#64748b]">Owner: {p.owner}</p>
                 </div>
               </div>
             </div>

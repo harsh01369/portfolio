@@ -1,28 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { industries, type IndustrySlug } from "@/data/solutions-config";
 
 interface Props { selected: IndustrySlug; onSelect: (slug: IndustrySlug) => void; }
 
 export default function IndustryTabs({ selected, onSelect }: Props) {
+  const row = useRef<HTMLDivElement>(null);
+  // on a phone the row is wider than the screen: bring the chosen one into view without moving the page
+  useEffect(() => {
+    const el = row.current, on = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (el && on) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
+  }, [selected]);
+
   return (
-    <div className="w-full overflow-x-auto pb-2" style={{ scrollbarWidth: "none" }}>
-      <div className="flex gap-1.5 min-w-max px-1 py-1">
-        {industries.map((ind) => {
-          const isActive = ind.slug === selected;
-          return (
-            <button key={ind.slug} onClick={() => onSelect(ind.slug)}
-              className={`relative px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200 border ${isActive ? "text-white border-transparent" : "text-[#475569] border-transparent hover:text-[#0f172a] hover:bg-[#f1f5f9]"}`}>
-              {isActive && (
-                <motion.div layoutId="industry-tab-bg" className="absolute inset-0 rounded-full"
-                  style={{ backgroundColor: "var(--industry-accent, #2563eb)" }}
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }} />
-              )}
-              <span className="relative z-10">{ind.label}</span>
-            </button>
-          );
-        })}
+    <div ref={row} className="relative w-full overflow-x-auto" style={{ scrollbarWidth: "none" }}>
+      <div className="flex min-w-max gap-1">
+        {industries.map((ind) => (
+          <button key={ind.slug} type="button" aria-pressed={ind.slug === selected} onClick={() => onSelect(ind.slug)}
+            className={`whitespace-nowrap border px-3 py-2 font-mono text-[11px] uppercase tracking-wider transition ${ind.slug === selected ? "border-white bg-white text-black" : "border-transparent text-white/65 hover:border-white/25 hover:text-white"}`}>
+            {ind.label}
+          </button>
+        ))}
       </div>
     </div>
   );

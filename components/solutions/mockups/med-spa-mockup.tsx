@@ -57,9 +57,9 @@ export default function MedSpaMockup() {
           <div className="inline-flex items-center gap-1.5 bg-white/70 backdrop-blur-sm border border-[#f3e4e8] rounded-full px-3 py-1 mb-4">
             <span className="text-[10px] text-[#A8677A] font-medium">Richmond&apos;s Trusted Aesthetics Clinic</span>
           </div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: "Georgia, serif" }}>
+          <p className="text-2xl font-bold" style={{ fontFamily: "Georgia, serif" }}>
             Look Like the Best<br /><span className="text-[#A8677A]">Version of You</span>
-          </h1>
+          </p>
           <p className="text-xs text-[#64748b] mt-3 max-w-xs mx-auto">
             Board-certified practitioners, real results, and a clinic experience built around you.
           </p>
@@ -78,7 +78,7 @@ export default function MedSpaMockup() {
               className={`flex-1 py-3 text-[10px] font-semibold transition-all ${
                 cat === c
                   ? "text-[#A8677A] border-b-2 border-[#A8677A]"
-                  : "text-[#94a3b8] hover:text-[#A8677A]"
+                  : "text-[#64748b] hover:text-[#A8677A]"
               }`}>{c}</button>
           ))}
         </div>
@@ -96,7 +96,7 @@ export default function MedSpaMockup() {
                     <span className="text-[7px] font-bold px-1.5 py-0.5 rounded-full bg-[#faf1f3] text-[#A8677A]">Popular</span>
                   )}
                 </div>
-                <p className="text-[9px] text-[#94a3b8]">{s.duration}</p>
+                <p className="text-[9px] text-[#64748b]">{s.duration}</p>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-xs font-medium text-[#0f172a]">{s.price}</span>
@@ -118,7 +118,7 @@ export default function MedSpaMockup() {
               <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-[#f3e4e8] to-[#ecd2da] flex items-center justify-center text-xl mb-2">{s.emoji}</div>
               <p className="text-xs font-semibold text-[#0f172a]">{s.name}</p>
               <p className="text-[9px] text-[#A8677A] font-medium">{s.role}</p>
-              <p className="text-[8px] text-[#94a3b8] mt-0.5">{s.clients} clients</p>
+              <p className="text-[8px] text-[#64748b] mt-0.5">{s.clients} clients</p>
               <button className="mt-2 w-full py-1.5 text-[9px] font-semibold bg-[#A8677A] text-white rounded-full">Book</button>
             </div>
           ))}
@@ -139,7 +139,7 @@ export default function MedSpaMockup() {
 
       {/* Footer */}
       <div className="px-5 py-3 bg-[#0f172a] text-center">
-        <p className="text-[9px] text-[#94a3b8]">Radiance Aesthetics | Richmond, VA</p>
+        <p className="text-[9px] text-[#64748b]">Radiance Aesthetics | Richmond, VA</p>
       </div>
 
     </div>

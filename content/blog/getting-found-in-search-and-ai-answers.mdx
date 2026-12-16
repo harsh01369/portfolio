@@ -1,0 +1,34 @@
+---
+title: "Getting a site found in search and in AI answers"
+date: "2026-12-16"
+excerpt: "Six months of one platform: Google clicks by month, the newer clicks from Google's AI answers, and the plain work underneath both."
+tags: ["SEO", "AEO", "GEO", "Growth"]
+---
+
+Bhairav Aaradhyaa is a platform I built and run. This is what six months of it looked like on Google, from 15 June to 14 December 2026, taken from Search Console.
+
+- June, from the 15th: 158 search clicks, of which 1 through AI answers
+- July: 444 and 5
+- August: 725 and 57
+- September: 1,011 and 190
+- October: 1,479 and 248
+- November: 2,394 and 513
+
+The second number in each line is part of the first: Google counts clicks from AI answers inside its search totals. Over the whole period that is 7,783 clicks, 1,460 of them through AI answers, across 107 countries. All of it is organic: no money has gone into ads. Google is only one source. Visitors also arrive from Bing, DuckDuckGo, Brave, Yahoo and social.
+
+## The work underneath
+
+None of it is a trick.
+
+- **One page for one real question.** A person searching for a particular prayer or form should land on a page about exactly that, not on a long list.
+- **The words are in the HTML.** The site began as a React app that sent an empty page. A build step now renders every page to full HTML, so a crawler that does not run JavaScript still reads it.
+- **Every page says what it is.** A title, a description, a canonical address and structured data.
+- **Say the answer early.** A page that opens with the answer is easier for a person to use, and easier for an answer engine to quote.
+
+## What I would tell a business
+
+Check the page a crawler receives, not the page you see. Then look at what people actually search for, and make the page that answers it. Then wait, and measure by month. Nothing here moved in a week.
+
+## What I do not know
+
+I can show that clicks through AI answers grew. I cannot tell you which single change caused it, and anyone who claims to know that precisely is guessing.

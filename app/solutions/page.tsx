@@ -1,46 +1,41 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { solutions } from "@/data/solutions-config";
+import { solutions, getPricing } from "@/data/solutions-config";
 import Icon from "@/components/solutions/icon";
 import PageSchema from "@/components/page-schema";
+import PageHeader from "@/components/animated-page-header";
+import { createMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Solutions | AI-Powered Tools for Local Businesses",
-  description: "Transform your local business with AI chatbots, booking systems, speed optimization, and modern website rebuilds.",
-  alternates: { canonical: "https://www.harshkhetia.dev/solutions" },
-};
+export const metadata = createMetadata({
+  title: "Websites and tools for local businesses",
+  description: "Websites, online booking, a chat that answers after hours and speed fixes for local businesses, each with a working example.",
+  path: "/solutions",
+});
 
 export default function SolutionsCatalog() {
   return (
-    <div className="solutions-theme relative z-10">
+    <div className="solutions-theme mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <PageSchema type="CollectionPage" name="Solutions" path="/solutions" description="AI chatbots, booking systems, speed work and website rebuilds for local businesses." />
-      <div className="bg-white">
-        <div className="mx-auto max-w-5xl px-6 py-24">
-          <div className="text-center mb-16">
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#0f172a] mb-4">
-              AI-Powered Solutions for Local Businesses
-            </h1>
-            <p className="text-lg text-[#475569] max-w-2xl mx-auto">
-              Real working examples, built for your industry. See what&apos;s possible before you commit to anything.
-            </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {solutions.map((s) => (
-              <Link key={s.slug} href={`/solutions/${s.slug}`} className="group p-8 rounded-lg border border-[#e2e8f0] transition-colors hover:border-[#2563eb]">
-                <div className="w-10 h-10 rounded-md flex items-center justify-center mb-4 bg-[#eff6ff] text-[#2563eb]">
-                  <Icon name={s.icon} className="w-5 h-5" />
-                </div>
-                <h2 className="text-xl font-bold text-[#0f172a] mb-2 group-hover:text-[#2563eb] transition-colors">{s.title}</h2>
-                <p className="text-sm text-[#475569] mb-4">{s.tagline}</p>
-                <p className="text-sm text-[#94a3b8] leading-relaxed">{s.description}</p>
-                <div className="mt-6 flex items-center text-sm font-medium text-[#2563eb] group-hover:gap-2 transition-all">
-                  See it live <span className="ml-1 transition-transform group-hover:translate-x-1">→</span>
-                </div>
+      <PageHeader label="for local businesses" title="See it working before you decide." description="Five things I build for small businesses. Each one has an example you can try for your kind of business." shape="ring" />
+      <ul className="grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
+        {solutions.map((s, i) => {
+          // the cheaper of the two price tiers, so "from" is true
+          const p = getPricing(s.slug, "cafe");
+          const from = p.kind === "one-time" ? `from $${p.oneTimeLow?.toLocaleString()} once` : p.setup ? `$${p.setup} setup, then from $${p.monthly} a month` : `from $${p.monthly} a month`;
+          return (
+            <li key={s.slug} className={`bg-[#070909] ${i === 0 ? "md:col-span-2" : ""}`}>
+              <Link href={`/solutions/${s.slug}`} className="group block h-full p-7 transition hover:bg-[#0c1212] md:p-9">
+                <Icon name={s.icon} className="h-6 w-6 text-[var(--ink)]" />
+                <h2 className="mt-5 text-2xl font-medium tracking-[-0.02em] text-white transition group-hover:text-teal-200 md:text-3xl">{s.title}</h2>
+                <p className="mt-2 text-white/80">{s.tagline}</p>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/60">{s.description}</p>
+                <p className="mt-6 flex flex-wrap justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
+                  <span className="text-white/60">{from}</span><span className="text-teal-300">try the example →</span>
+                </p>
               </Link>
-            ))}
-          </div>
-        </div>
-      </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

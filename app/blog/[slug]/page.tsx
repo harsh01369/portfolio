@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPostBySlug } from "@/lib/mdx";
 import { createMetadata, createJsonLd, blogPostJsonLd } from "@/lib/metadata";
@@ -35,7 +36,7 @@ function Code({ children, ...props }: React.ComponentProps<"code">) {
   }
 
   return (
-    <code className="block overflow-x-auto rounded-lg bg-surface border border-border p-4 text-sm font-mono leading-relaxed">
+    <code className="block overflow-x-auto bg-surface border border-border p-4 text-sm font-mono leading-relaxed">
       {children}
     </code>
   );
@@ -44,13 +45,13 @@ function Code({ children, ...props }: React.ComponentProps<"code">) {
 const mdxComponents = {
   h1: (props: React.ComponentProps<"h1">) => (
     <h1
-      className="mt-10 mb-4 text-2xl font-bold tracking-tight text-text-primary"
+      className="mt-10 mb-4 text-3xl font-medium tracking-[-0.03em] text-text-primary"
       {...props}
     />
   ),
   h2: (props: React.ComponentProps<"h2">) => (
     <h2
-      className="mt-8 mb-3 text-xl font-semibold tracking-tight text-text-primary"
+      className="mt-10 mb-3 text-2xl font-medium tracking-[-0.02em] text-text-primary"
       {...props}
     />
   ),
@@ -112,6 +113,7 @@ export default async function BlogPostPage({
     title: post.title,
     description: post.description,
     date: post.date,
+    updatedOnly: post.updatedOnly,
     slug: post.slug,
   });
 
@@ -123,9 +125,11 @@ export default async function BlogPostPage({
       />
 
       <article className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
-        <header className="mb-10">
-          <div className="flex items-center gap-3 text-sm text-text-muted mb-4">
+        <Link href="/blog" className="inline-block py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-teal-300/90 hover:text-white">← all writing</Link>
+        <header className="mb-10 mt-6 border-b border-white/10 pb-10">
+          <div className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-white/60">
             <time dateTime={post.date}>
+              {post.updatedOnly ? "Updated " : null}
               {new Date(post.date).toLocaleDateString("en-GB", {
                 day: "numeric",
                 month: "long",
@@ -135,7 +139,7 @@ export default async function BlogPostPage({
             <span>&middot;</span>
             <span>{post.readingTime}</span>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="text-4xl font-medium leading-[1.02] tracking-[-0.04em] md:text-5xl">
             {post.title}
           </h1>
           <p className="mt-3 text-lg text-text-secondary">{post.description}</p>
@@ -143,7 +147,7 @@ export default async function BlogPostPage({
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-block rounded-full bg-surface-hover px-2.5 py-0.5 text-xs text-text-muted"
+                className="inline-block border border-white/15 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-white/60"
               >
                 {tag}
               </span>

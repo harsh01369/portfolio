@@ -84,11 +84,12 @@ export default function ProofOfWorkPageContent({ preview }: Props) {
     );
   }
 
+  const ink = `color-mix(in oklab, ${preview.accentColor} 55%, #ffffff)`;
   return (
     <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
       <div
         className="text-xs font-semibold uppercase tracking-[0.15em] mb-4"
-        style={{ color: preview.accentColor }}
+        style={{ color: ink }}
       >
         Built in response to your open role
       </div>
@@ -98,7 +99,7 @@ export default function ProofOfWorkPageContent({ preview }: Props) {
         {preview.companyName}
       </h1>
 
-      <p className="text-lg font-medium mb-6" style={{ color: preview.accentColor }}>
+      <p className="text-lg font-medium mb-6" style={{ color: ink }}>
         {preview.roleTitle}
       </p>
 
@@ -151,7 +152,7 @@ export default function ProofOfWorkPageContent({ preview }: Props) {
         <a
           href="/contact"
           className="inline-flex items-center gap-1.5 text-sm font-medium"
-          style={{ color: preview.accentColor }}
+          style={{ color: ink }}
         >
           Get in touch
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>

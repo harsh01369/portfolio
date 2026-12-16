@@ -5,7 +5,7 @@ import { useState } from "react";
 const shootTypes = ["All", "Wedding", "Portrait", "Corporate", "Events", "Product"];
 const gallery = [
   { type: "Wedding", label: "Sarah & James", location: "Cheshire" },
-  { type: "Portrait", label: "Studio Session", location: "Manchester" },
+  { type: "Portrait", label: "Studio Session", location: "Seattle" },
   { type: "Corporate", label: "Team Headshots", location: "MediaCityUK" },
   { type: "Wedding", label: "Garden Ceremony", location: "Lake District" },
   { type: "Events", label: "Charity Gala", location: "The Midland" },
@@ -45,8 +45,8 @@ export default function PhotographyMockup() {
       {/* Hero */}
       <div className="relative h-52 bg-gradient-to-b from-[#1F2937] to-[#374151] flex items-center justify-center">
         <div className="text-center text-white">
-          <p className="text-[9px] uppercase tracking-[0.4em] text-[#9ca3af] mb-3">Manchester Photography Studio</p>
-          <h1 className="text-3xl font-light tracking-wide">Moments, Captured</h1>
+          <p className="text-[9px] uppercase tracking-[0.4em] text-[#9ca3af] mb-3">Seattle Photography Studio</p>
+          <p className="text-3xl font-light tracking-wide">Moments, Captured</p>
           <p className="text-xs text-[#9ca3af] mt-3 tracking-widest uppercase">Wedding | Portrait | Corporate</p>
           <div className="flex justify-center gap-5 mt-4 text-[10px] text-[#6b7280]">
             <span>⭐ 5.0 rated</span><span>|</span><span>200+ weddings</span><span>|</span><span>10 years</span>

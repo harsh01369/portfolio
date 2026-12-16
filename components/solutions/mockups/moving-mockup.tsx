@@ -29,10 +29,10 @@ export default function MovingMockup() {
       {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white px-5 py-10 text-center">
         <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
-        <h1 className="text-2xl font-bold leading-tight relative">
+        <p className="text-2xl font-bold leading-tight relative">
           Quote in 30 Seconds.<br /><span className="text-[#bae6fd]">Not 3 Business Days.</span>
-        </h1>
-        <p className="text-xs text-[#bae6fd] mt-2">Manchester&apos;s most trusted removals company</p>
+        </p>
+        <p className="text-xs text-[#bae6fd] mt-2">Charlotte&apos;s most trusted moving company</p>
         <div className="flex justify-center gap-6 mt-5">
           {[{ v: "500+", l: "Moves" }, { v: "4.9★", l: "Rating" }, { v: "100%", l: "Insured" }].map((s, i) => (
             <div key={i} className="text-center">
@@ -60,11 +60,11 @@ export default function MovingMockup() {
         <div className="px-5 py-5 space-y-4">
           <div>
             <label className="text-[10px] font-semibold text-[#475569] block mb-1">Moving from</label>
-            <input placeholder="Enter postcode (e.g. M1 4BT)" className="w-full px-3 py-2.5 text-xs rounded-xl border border-[#bae6fd] bg-white outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]/20" />
+            <input placeholder="Enter ZIP code (e.g. 30301)" className="w-full px-3 py-2.5 text-xs rounded-xl border border-[#bae6fd] bg-white outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]/20" />
           </div>
           <div>
             <label className="text-[10px] font-semibold text-[#475569] block mb-1">Moving to</label>
-            <input placeholder="Enter postcode (e.g. SK9 1AB)" className="w-full px-3 py-2.5 text-xs rounded-xl border border-[#bae6fd] bg-white outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]/20" />
+            <input placeholder="Enter ZIP code (e.g. 94103)" className="w-full px-3 py-2.5 text-xs rounded-xl border border-[#bae6fd] bg-white outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]/20" />
           </div>
           <div>
             <label className="text-[10px] font-semibold text-[#475569] block mb-2">Number of bedrooms</label>
@@ -99,7 +99,7 @@ export default function MovingMockup() {
               <button className="w-full mt-4 py-2.5 bg-[#0284C7] text-white text-xs font-bold rounded-xl">
                 Confirm & Book
               </button>
-              <p className="text-[8px] text-[#94a3b8] text-center mt-2">Final price confirmed after survey. No hidden fees.</p>
+              <p className="text-[8px] text-[#64748b] text-center mt-2">Final price confirmed after survey. No hidden fees.</p>
             </div>
           )}
         </div>
@@ -122,7 +122,7 @@ export default function MovingMockup() {
                   <p className="text-xs font-semibold">{s.name}</p>
                   {s.tag && <span className="text-[7px] font-bold px-1.5 py-0.5 rounded-full bg-[#f0f9ff] text-[#0284C7]">{s.tag}</span>}
                 </div>
-                <p className="text-[9px] text-[#94a3b8]">{s.desc}</p>
+                <p className="text-[9px] text-[#64748b]">{s.desc}</p>
               </div>
               <p className="text-xs font-bold text-[#0284C7]">{s.price}</p>
             </div>
@@ -134,7 +134,7 @@ export default function MovingMockup() {
       {view === "reviews" && (
         <div className="px-5 py-4 space-y-3">
           {[
-            { name: "Emily R.", text: "Smooth move from Manchester to Leeds. Team was punctual, careful, and friendly.", stars: 5 },
+            { name: "Emily R.", text: "Smooth move from Charlotte to Raleigh. Team was punctual, careful, and friendly.", stars: 5 },
             { name: "David W.", text: "Moved our 4-bed house. Not a single item damaged. Incredible service.", stars: 5 },
             { name: "Aisha K.", text: "Student move was so affordable. Wish I found them sooner!", stars: 5 },
           ].map((r, i) => (

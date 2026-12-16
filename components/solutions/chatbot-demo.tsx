@@ -236,7 +236,7 @@ export default function ChatbotDemo({ industry, content }: Props) {
                   </svg>
                 </button>
               )}
-              <button
+              <button aria-label="Send"
                 type="submit"
                 disabled={loading || !input.trim()}
                 className="w-9 h-9 rounded-lg text-white flex items-center justify-center text-sm disabled:opacity-40 transition-opacity"

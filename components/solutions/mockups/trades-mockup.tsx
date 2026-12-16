@@ -52,22 +52,22 @@ export default function TradesMockup() {
           </div>
           <div>
             <span className="font-bold text-sm text-[#0f172a]">Smith & Son</span>
-            <span className="text-[9px] text-[#94a3b8] block leading-none">Plumbing & Heating</span>
+            <span className="text-[9px] text-[#64748b] block leading-none">Plumbing & Heating</span>
           </div>
         </div>
-        <a href="tel:08001234567" className="flex items-center gap-1 px-3 py-1.5 bg-[#D97706] text-white text-[10px] font-bold rounded-lg">
-          📞 0800 123 456
+        <a href="tel:18005550123" className="flex items-center gap-1 px-3 py-1.5 bg-[#D97706] text-white text-[10px] font-bold rounded-lg">
+          📞 (800) 555-0123
         </a>
       </div>
 
       {/* Hero */}
       <div className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white px-5 py-8">
         <div className="absolute top-0 right-0 w-32 h-32 bg-[#D97706]/20 rounded-full blur-3xl" />
-        <h1 className="text-xl font-black leading-tight relative">
+        <p className="text-xl font-black leading-tight relative">
           Plumbing Emergency?<br />
           <span className="text-[#D97706]">We&apos;re There in 60 Minutes.</span>
-        </h1>
-        <p className="text-xs text-[#94a3b8] mt-2">Manchester&apos;s most trusted plumber. Gas Safe registered. No call-out charge for booked appointments.</p>
+        </p>
+        <p className="text-xs text-[#64748b] mt-2">Chicago&apos;s most trusted plumber. Licensed &amp; insured. No call-out charge for booked appointments.</p>
         <div className="flex gap-3 mt-5">
           <button className="px-5 py-2.5 bg-[#D97706] text-white text-xs font-bold rounded-xl shadow-lg shadow-[#D97706]/25">
             Get Free Quote
@@ -82,8 +82,8 @@ export default function TradesMockup() {
       <div className="px-5 py-3 bg-[#fefce8] border-y border-[#fde68a]/50">
         <div className="flex items-center justify-between">
           {[
-            { icon: "🛡️", text: "Gas Safe" },
-            { icon: "✅", text: "Checkatrade 9.8" },
+            { icon: "🛡️", text: "Licensed" },
+            { icon: "✅", text: "Angi 4.9" },
             { icon: "🔒", text: "Fully Insured" },
             { icon: "⭐", text: "4.9 Stars" },
           ].map((b, i) => (
@@ -158,14 +158,14 @@ export default function TradesMockup() {
             <div className="border-2 border-dashed border-[#e2e8f0] rounded-xl p-5 text-center cursor-pointer hover:border-[#D97706] transition-colors">
               <p className="text-2xl mb-1">📸</p>
               <p className="text-[10px] text-[#475569] font-medium">Tap to take photo or upload</p>
-              <p className="text-[8px] text-[#94a3b8]">This helps us give you a more accurate quote</p>
+              <p className="text-[8px] text-[#64748b]">This helps us give you a more accurate quote</p>
             </div>
           </div>
 
           <button className="w-full py-3.5 bg-gradient-to-r from-[#D97706] to-[#b45309] text-white text-sm font-bold rounded-xl shadow-lg shadow-[#D97706]/25">
             Get My Free Quote
           </button>
-          <p className="text-[8px] text-[#94a3b8] text-center">No obligation. We respond within 15 minutes.</p>
+          <p className="text-[8px] text-[#64748b] text-center">No obligation. We respond within 15 minutes.</p>
         </div>
       )}
 
@@ -183,7 +183,7 @@ export default function TradesMockup() {
                     }`}>{s.tag}</span>
                   )}
                 </div>
-                <p className="text-[9px] text-[#94a3b8]">{s.desc}</p>
+                <p className="text-[9px] text-[#64748b]">{s.desc}</p>
               </div>
               <p className="text-xs font-bold text-[#D97706] ml-3">{s.price}</p>
             </div>
@@ -200,7 +200,7 @@ export default function TradesMockup() {
               <div className="flex gap-0.5">{[1,2,3,4,5].map(i => <span key={i} className="text-yellow-500 text-xs">★</span>)}</div>
             </div>
             <div>
-              <p className="text-xs font-semibold text-[#0f172a]">Checkatrade Verified</p>
+              <p className="text-xs font-semibold text-[#0f172a]">Angi Verified</p>
               <p className="text-[10px] text-[#475569]">89 reviews | 500+ jobs completed</p>
             </div>
           </div>
@@ -208,11 +208,11 @@ export default function TradesMockup() {
             <div key={i} className="p-3 rounded-xl bg-[#fafbfc] border border-[#f1f5f9]">
               <div className="flex items-center justify-between mb-1">
                 <p className="text-[10px] font-bold text-[#D97706]">{j.title}</p>
-                <p className="text-[8px] text-[#94a3b8]">{j.location}</p>
+                <p className="text-[8px] text-[#64748b]">{j.location}</p>
               </div>
               <div className="flex gap-0.5 mb-1">{[1,2,3,4,5].map(k => <span key={k} className="text-yellow-500 text-[9px]">★</span>)}</div>
               <p className="text-[10px] text-[#475569] italic leading-relaxed">&ldquo;{j.review}&rdquo;</p>
-              <p className="text-[9px] text-[#94a3b8] mt-1">- {j.reviewer}</p>
+              <p className="text-[9px] text-[#64748b] mt-1">- {j.reviewer}</p>
             </div>
           ))}
         </div>
@@ -223,11 +223,11 @@ export default function TradesMockup() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-bold">Smith & Son Plumbing</p>
-            <p className="text-[8px] text-[#94a3b8]">Serving Manchester since 2012</p>
+            <p className="text-[8px] text-[#64748b]">Serving Chicago since 2012</p>
           </div>
           <div className="flex gap-1.5">
-            {["Gas Safe", "CIPHE"].map((b) => (
-              <span key={b} className="text-[7px] px-1.5 py-0.5 rounded border border-[#334155] text-[#94a3b8]">{b}</span>
+            {["Licensed", "BBB A+"].map((b) => (
+              <span key={b} className="text-[7px] px-1.5 py-0.5 rounded border border-[#334155] text-[#64748b]">{b}</span>
             ))}
           </div>
         </div>
