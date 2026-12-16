@@ -78,7 +78,11 @@ export async function POST(request: Request) {
 
     const { messages, systemPrompt, industry, solution, lead } = await request.json();
 
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    // only the two speakers a chat has: a "system" message from outside would replace our instructions
+    const turns = (Array.isArray(messages) ? messages : [])
+      .filter((m) => (m?.role === "user" || m?.role === "assistant") && typeof m.content === "string" && m.content.trim())
+      .map((m) => ({ role: m.role as "user" | "assistant", content: (m.content as string).slice(0, 2000) }));
+    if (!turns.some((m) => m.role === "user")) {
       return withCors(NextResponse.json({ error: "Messages required" }, { status: 400 }), origin);
     }
 
@@ -145,7 +149,7 @@ export async function POST(request: Request) {
     // intake without meaningfully changing the short dental-chat demos.
     const groqMessages = [
       { role: "system", content: `${toneInstruction}\n\n${bookingButtonInstruction}\n\n${resolvedPrompt}` },
-      ...messages.slice(-30),
+      ...turns.slice(-30),
     ];
 
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
