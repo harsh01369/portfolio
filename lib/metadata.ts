@@ -61,8 +61,7 @@ export const personJsonLd = {
   url: BASE_URL,
   image: `${BASE_URL}/og-card.png`,
   jobTitle: "Full Stack Developer & AI Engineer",
-  addressLocality: "Manchester",
-  addressCountry: "GB",
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "University Academy 92 (Lancaster University)",

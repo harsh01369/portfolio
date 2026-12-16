@@ -17,7 +17,7 @@ const SHOWCASE_SLUGS = ["silentgreen", "bhairav-aaradhyaa", "previsit"];
 export const metadata = createMetadata({
   title: "Harsh Khetia | Full Stack Developer & AI Engineer",
   description:
-    "Full Stack Developer and AI Engineer building scalable web applications, payment systems, and AI pipelines. Based in Manchester, UK.",
+    "Full Stack Developer and AI Engineer building scalable web applications, payment systems, and AI pipelines. Based in India, working remotely.",
   path: "/",
 });
 

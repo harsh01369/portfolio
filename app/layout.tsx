@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Harsh Khetia",
   },
   description:
-    "Full Stack Developer and AI Engineer with experience building scalable web applications, payment systems, and AI pipelines. Based in the UK.",
+    "Full Stack Developer and AI Engineer with experience building scalable web applications, payment systems, and AI pipelines. Based in India, working remotely.",
   keywords: [
     "Harsh Khetia",
     "Full Stack Developer",

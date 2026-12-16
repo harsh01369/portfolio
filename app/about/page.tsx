@@ -9,7 +9,7 @@ import PageSchema from "@/components/page-schema";
 export const metadata: Metadata = createMetadata({
   title: "About",
   description:
-    "Full Stack Developer and AI Engineer based in Manchester, UK. BSc (Hons) Computer Science from Lancaster University. 10+ projects shipped including dual-payment platforms, AI news pipelines, and content automation engines.",
+    "Full Stack Developer and AI Engineer based in India, working remotely. BSc (Hons) Computer Science from Lancaster University, UK. 10+ projects shipped including dual-payment platforms, AI news pipelines, and content automation engines.",
   path: "/about",
 });
 
@@ -28,8 +28,8 @@ export default function AboutPage() {
       {/* Bio */}
       <div className="max-w-3xl space-y-5 text-text-secondary leading-relaxed">
         <p>
-          I am a Full Stack Developer and AI Engineer based in Manchester, UK. I
-          graduated with a BSc (Hons) in Computer Science from University
+          I am a Full Stack Developer and AI Engineer based in India, working
+          remotely. I graduated with a BSc (Hons) in Computer Science from University
           Academy 92 (Lancaster University) and have since shipped 10+ projects
           across e-commerce, AI automation, content systems, and real-time
           applications.
